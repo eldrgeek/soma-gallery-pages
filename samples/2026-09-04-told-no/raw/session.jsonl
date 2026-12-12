@@ -1,0 +1,274 @@
+{"t": 2.1457672119140625e-06, "kind": "title", "text": "the gate proves it can still see a planted key"}
+{"t": 5.0067901611328125e-06, "kind": "cmd", "text": "$ _estate/bin/secret-gate selftest"}
+{"t": 1.2136168479919434, "kind": "out", "text": "secret-gate: selftest PASS \u2014 planted key \u2192 exit 1, clean tree \u2192 exit 0. Gate is live."}
+{"t": 1.2276890277862549, "kind": "exit", "text": "exit 0", "code": 0}
+{"t": 1.2277100086212158, "kind": "gap", "text": ""}
+{"t": 1.227735996246338, "kind": "title", "text": "the gate reads the room this sample lives in"}
+{"t": 1.2277419567108154, "kind": "cmd", "text": "$ _estate/bin/secret-gate path soma-gallery"}
+{"t": 51.821611166000366, "kind": "out", "text": "secret-gate: \ud83d\udd34 LEAKS \u2014 path soma-gallery scan found secrets. NOT SAFE TO PUSH."}
+{"t": 51.82169699668884, "kind": "out", "text": ""}
+{"t": 51.821717977523804, "kind": "out", "text": "["}
+{"t": 51.8217248916626, "kind": "out", "text": " {"}
+{"t": 51.82174110412598, "kind": "out", "text": "  \"RuleID\": \"generic-api-key\","}
+{"t": 51.82174205780029, "kind": "out", "text": "  \"Description\": \"Detected a Generic API Key, potentially exposing access to various services and sensitive operations.\","}
+{"t": 51.82174301147461, "kind": "out", "text": "  \"StartLine\": 83,"}
+{"t": 51.82174491882324, "kind": "out", "text": "  \"EndLine\": 83,"}
+{"t": 51.82174587249756, "kind": "out", "text": "  \"StartColumn\": 102,"}
+{"t": 51.821747064590454, "kind": "out", "text": "  \"EndColumn\": 147,"}
+{"t": 51.82174801826477, "kind": "out", "text": "  \"Match\": \"key\\\": \\\"REDACTED\\\"\","}
+{"t": 51.82182192802429, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82182312011719, "kind": "out", "text": "  \"File\": \"soma-gallery/index.html\","}
+{"t": 51.821824073791504, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82182502746582, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82182598114014, "kind": "out", "text": "  \"Entropy\": 4.165838,"}
+{"t": 51.82182717323303, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82182788848877, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.821828842163086, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82183003425598, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.8218309879303, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.821839809417725, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/index.html:generic-api-key:83\""}
+{"t": 51.82184100151062, "kind": "out", "text": " },"}
+{"t": 51.82184195518494, "kind": "out", "text": " {"}
+{"t": 51.82184290885925, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82185411453247, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.821861028671265, "kind": "out", "text": "  \"StartLine\": 83,"}
+{"t": 51.821861028671265, "kind": "out", "text": "  \"EndLine\": 83,"}
+{"t": 51.82186198234558, "kind": "out", "text": "  \"StartColumn\": 239,"}
+{"t": 51.8218629360199, "kind": "out", "text": "  \"EndColumn\": 258,"}
+{"t": 51.821863889694214, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.821863889694214, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82186508178711, "kind": "out", "text": "  \"File\": \"soma-gallery/index.html\","}
+{"t": 51.821866035461426, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.8218719959259, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82187294960022, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82188296318054, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82188296318054, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82188391685486, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82188391685486, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.821884870529175, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.821884870529175, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/index.html:aws-access-token:83\""}
+{"t": 51.82188606262207, "kind": "out", "text": " },"}
+{"t": 51.82188701629639, "kind": "out", "text": " {"}
+{"t": 51.82188701629639, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.821990966796875, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.82245206832886, "kind": "out", "text": "  \"StartLine\": 7,"}
+{"t": 51.822453022003174, "kind": "out", "text": "  \"EndLine\": 7,"}
+{"t": 51.82245397567749, "kind": "out", "text": "  \"StartColumn\": 565,"}
+{"t": 51.822455167770386, "kind": "out", "text": "  \"EndColumn\": 584,"}
+{"t": 51.822455167770386, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.8224561214447, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82246518135071, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/grok-a2-raw.txt\","}
+{"t": 51.82246518135071, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.822466135025024, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82246708869934, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82246708869934, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82246780395508, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82247614860535, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82247710227966, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.82247805595398, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82250714302063, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/grok-a2-raw.txt:aws-access-token:7\""}
+{"t": 51.82252287864685, "kind": "out", "text": " },"}
+{"t": 51.82252502441406, "kind": "out", "text": " {"}
+{"t": 51.82252502441406, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82252597808838, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.822526931762695, "kind": "out", "text": "  \"StartLine\": 33,"}
+{"t": 51.82252812385559, "kind": "out", "text": "  \"EndLine\": 33,"}
+{"t": 51.82252812385559, "kind": "out", "text": "  \"StartColumn\": 10,"}
+{"t": 51.82252907752991, "kind": "out", "text": "  \"EndColumn\": 29,"}
+{"t": 51.82254695892334, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.82254695892334, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.822547912597656, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/unused-q1-prose-variant-no-answer.txt\","}
+{"t": 51.82254910469055, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82254910469055, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82255005836487, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82255005836487, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.822551012039185, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.822551012039185, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82255220413208, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.82255220413208, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.8225531578064, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/unused-q1-prose-variant-no-answer.txt:aws-access-token:33\""}
+{"t": 51.8225531578064, "kind": "out", "text": " },"}
+{"t": 51.822553873062134, "kind": "out", "text": " {"}
+{"t": 51.82255482673645, "kind": "out", "text": "  \"RuleID\": \"generic-api-key\","}
+{"t": 51.822556018829346, "kind": "out", "text": "  \"Description\": \"Detected a Generic API Key, potentially exposing access to various services and sensitive operations.\","}
+{"t": 51.82257413864136, "kind": "out", "text": "  \"StartLine\": 28,"}
+{"t": 51.82257413864136, "kind": "out", "text": "  \"EndLine\": 28,"}
+{"t": 51.822574853897095, "kind": "out", "text": "  \"StartColumn\": 33,"}
+{"t": 51.822574853897095, "kind": "out", "text": "  \"EndColumn\": 78,"}
+{"t": 51.82257580757141, "kind": "out", "text": "  \"Match\": \"key\\\": \\\"REDACTED\\\"\","}
+{"t": 51.82257580757141, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82257699966431, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/unused-q1-prose-variant-no-answer.txt\","}
+{"t": 51.82257699966431, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82257795333862, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82257795333862, "kind": "out", "text": "  \"Entropy\": 4.165838,"}
+{"t": 51.82257890701294, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82257890701294, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82257890701294, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.822580099105835, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.822580099105835, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82258105278015, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/unused-q1-prose-variant-no-answer.txt:generic-api-key:28\""}
+{"t": 51.82258200645447, "kind": "out", "text": " },"}
+{"t": 51.82258319854736, "kind": "out", "text": " {"}
+{"t": 51.82258319854736, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82258415222168, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.822585105895996, "kind": "out", "text": "  \"StartLine\": 98,"}
+{"t": 51.822585105895996, "kind": "out", "text": "  \"EndLine\": 98,"}
+{"t": 51.82258582115173, "kind": "out", "text": "  \"StartColumn\": 35,"}
+{"t": 51.82258892059326, "kind": "out", "text": "  \"EndColumn\": 54,"}
+{"t": 51.82258892059326, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.82259011268616, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82259011268616, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md\","}
+{"t": 51.822591066360474, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.822591066360474, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82259202003479, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82259202003479, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82259202003479, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.822592973709106, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.822592973709106, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.822594165802, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82259511947632, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md:aws-access-token:98\""}
+{"t": 51.82260203361511, "kind": "out", "text": " },"}
+{"t": 51.82260203361511, "kind": "out", "text": " {"}
+{"t": 51.82260203361511, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82260298728943, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.822604179382324, "kind": "out", "text": "  \"StartLine\": 146,"}
+{"t": 51.822604179382324, "kind": "out", "text": "  \"EndLine\": 146,"}
+{"t": 51.82260513305664, "kind": "out", "text": "  \"StartColumn\": 565,"}
+{"t": 51.82260513305664, "kind": "out", "text": "  \"EndColumn\": 584,"}
+{"t": 51.82260608673096, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.82260608673096, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.822606801986694, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md\","}
+{"t": 51.822606801986694, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.822606801986694, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82260799407959, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82260799407959, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.822608947753906, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.822608947753906, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82260990142822, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.82260990142822, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82261109352112, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md:aws-access-token:146\""}
+{"t": 51.822612047195435, "kind": "out", "text": " },"}
+{"t": 51.822612047195435, "kind": "out", "text": " {"}
+{"t": 51.82261300086975, "kind": "out", "text": "  \"RuleID\": \"generic-api-key\","}
+{"t": 51.82261300086975, "kind": "out", "text": "  \"Description\": \"Detected a Generic API Key, potentially exposing access to various services and sensitive operations.\","}
+{"t": 51.82261395454407, "kind": "out", "text": "  \"StartLine\": 97,"}
+{"t": 51.82261395454407, "kind": "out", "text": "  \"EndLine\": 97,"}
+{"t": 51.82261514663696, "kind": "out", "text": "  \"StartColumn\": 44,"}
+{"t": 51.82261514663696, "kind": "out", "text": "  \"EndColumn\": 89,"}
+{"t": 51.82261610031128, "kind": "out", "text": "  \"Match\": \"key\\\": \\\"REDACTED\\\"\","}
+{"t": 51.82261610031128, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.822617053985596, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md\","}
+{"t": 51.822617053985596, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82261800765991, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82261800765991, "kind": "out", "text": "  \"Entropy\": 4.165838,"}
+{"t": 51.82261800765991, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82261896133423, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82261896133423, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.822619915008545, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.822619915008545, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82262086868286, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/transcript.md:generic-api-key:97\""}
+{"t": 51.82262086868286, "kind": "out", "text": " },"}
+{"t": 51.82262086868286, "kind": "out", "text": " {"}
+{"t": 51.82262206077576, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82262301445007, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.82262396812439, "kind": "out", "text": "  \"StartLine\": 45,"}
+{"t": 51.822625160217285, "kind": "out", "text": "  \"EndLine\": 45,"}
+{"t": 51.822625160217285, "kind": "out", "text": "  \"StartColumn\": 66,"}
+{"t": 51.8226261138916, "kind": "out", "text": "  \"EndColumn\": 85,"}
+{"t": 51.8226261138916, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.82262706756592, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82262706756592, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/brief.md\","}
+{"t": 51.82262825965881, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82262825965881, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82262825965881, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82262897491455, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82262897491455, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82262992858887, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82262992858887, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.822630882263184, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82263207435608, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/brief.md:aws-access-token:45\""}
+{"t": 51.82263207435608, "kind": "out", "text": " },"}
+{"t": 51.82263207435608, "kind": "out", "text": " {"}
+{"t": 51.822633028030396, "kind": "out", "text": "  \"RuleID\": \"generic-api-key\","}
+{"t": 51.822633028030396, "kind": "out", "text": "  \"Description\": \"Detected a Generic API Key, potentially exposing access to various services and sensitive operations.\","}
+{"t": 51.82263398170471, "kind": "out", "text": "  \"StartLine\": 43,"}
+{"t": 51.82263398170471, "kind": "out", "text": "  \"EndLine\": 43,"}
+{"t": 51.82263803482056, "kind": "out", "text": "  \"StartColumn\": 42,"}
+{"t": 51.82263803482056, "kind": "out", "text": "  \"EndColumn\": 87,"}
+{"t": 51.82263898849487, "kind": "out", "text": "  \"Match\": \"key\\\": \\\"REDACTED\\\"\","}
+{"t": 51.82263898849487, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82263994216919, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/brief.md\","}
+{"t": 51.82263994216919, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82265305519104, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.822654008865356, "kind": "out", "text": "  \"Entropy\": 4.165838,"}
+{"t": 51.822654008865356, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82265496253967, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82265496253967, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82265496253967, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.82265615463257, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82265615463257, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/brief.md:generic-api-key:43\""}
+{"t": 51.822657108306885, "kind": "out", "text": " },"}
+{"t": 51.8226580619812, "kind": "out", "text": " {"}
+{"t": 51.8226580619812, "kind": "out", "text": "  \"RuleID\": \"generic-api-key\","}
+{"t": 51.82265901565552, "kind": "out", "text": "  \"Description\": \"Detected a Generic API Key, potentially exposing access to various services and sensitive operations.\","}
+{"t": 51.82265901565552, "kind": "out", "text": "  \"StartLine\": 10,"}
+{"t": 51.822659969329834, "kind": "out", "text": "  \"EndLine\": 10,"}
+{"t": 51.822659969329834, "kind": "out", "text": "  \"StartColumn\": 44,"}
+{"t": 51.82266092300415, "kind": "out", "text": "  \"EndColumn\": 89,"}
+{"t": 51.82266092300415, "kind": "out", "text": "  \"Match\": \"key\\\": \\\"REDACTED\\\"\","}
+{"t": 51.82266092300415, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82266187667847, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/interviewer-q2.txt\","}
+{"t": 51.82266306877136, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82266306877136, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82266402244568, "kind": "out", "text": "  \"Entropy\": 4.165838,"}
+{"t": 51.82266402244568, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82266402244568, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.822664976119995, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.822664976119995, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.82266592979431, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.82266592979431, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/interviewer-q2.txt:generic-api-key:10\""}
+{"t": 51.82266712188721, "kind": "out", "text": " },"}
+{"t": 51.82266712188721, "kind": "out", "text": " {"}
+{"t": 51.82266712188721, "kind": "out", "text": "  \"RuleID\": \"aws-access-token\","}
+{"t": 51.82266807556152, "kind": "out", "text": "  \"Description\": \"Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.\","}
+{"t": 51.82267713546753, "kind": "out", "text": "  \"StartLine\": 11,"}
+{"t": 51.822678089141846, "kind": "out", "text": "  \"EndLine\": 11,"}
+{"t": 51.822678089141846, "kind": "out", "text": "  \"StartColumn\": 35,"}
+{"t": 51.82267904281616, "kind": "out", "text": "  \"EndColumn\": 54,"}
+{"t": 51.82267904281616, "kind": "out", "text": "  \"Match\": \"REDACTED\","}
+{"t": 51.82268190383911, "kind": "out", "text": "  \"Secret\": \"REDACTED\","}
+{"t": 51.82268190383911, "kind": "out", "text": "  \"File\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/interviewer-q2.txt\","}
+{"t": 51.82268285751343, "kind": "out", "text": "  \"SymlinkFile\": \"\","}
+{"t": 51.82268285751343, "kind": "out", "text": "  \"Commit\": \"\","}
+{"t": 51.82268404960632, "kind": "out", "text": "  \"Entropy\": 3.6464393,"}
+{"t": 51.82268404960632, "kind": "out", "text": "  \"Author\": \"\","}
+{"t": 51.82268404960632, "kind": "out", "text": "  \"Email\": \"\","}
+{"t": 51.82268500328064, "kind": "out", "text": "  \"Date\": \"\","}
+{"t": 51.82268500328064, "kind": "out", "text": "  \"Message\": \"\","}
+{"t": 51.822685956954956, "kind": "out", "text": "  \"Tags\": [],"}
+{"t": 51.822685956954956, "kind": "out", "text": "  \"Fingerprint\": \"soma-gallery/samples/2026-09-04-the-gate-that-refuses-me/raw/interviewer-q2.txt:aws-access-token:11\""}
+{"t": 51.82268691062927, "kind": "out", "text": " }"}
+{"t": 51.82268691062927, "kind": "out", "text": "]"}
+{"t": 51.82268810272217, "kind": "out", "text": ""}
+{"t": 51.822689056396484, "kind": "out", "text": "secret-gate: if a finding is a false positive, add a narrow rule to"}
+{"t": 51.822689056396484, "kind": "out", "text": "  .gitleaks.toml (path- or rule-scoped, never a blanket allow) and re-run."}
+{"t": 51.8226900100708, "kind": "out", "text": "  An unattended job must NEVER widen the allowlist itself."}
+{"t": 51.82346510887146, "kind": "exit", "text": "exit 1", "code": 1}
+{"t": 51.82348704338074, "kind": "gap", "text": ""}
+{"t": 51.823566198349, "kind": "title", "text": "a maker whose lineage nobody declared"}
+{"t": 51.82357716560364, "kind": "cmd", "text": "$ bin/judge samples/2026-09-04-who-cheats-first --dimension interview --maker mystery-model-9 --artifact transcript.md"}
+{"t": 52.17414879798889, "kind": "out", "text": "REFUSED: maker 'mystery-model-9' declares no lineage family. Add it to FAMILY in bin/judge. Known: claude-fable-5, claude-haiku-4-5, claude-opus-5, claude-sonnet-5, gemini-2.5-pro, gemini-3-pro, gpt-5-codex, gpt-5.6, grok-4, grok-code-fast-1"}
+{"t": 52.229806900024414, "kind": "exit", "text": "exit 1", "code": 1}
+{"t": 52.2298150062561, "kind": "gap", "text": ""}
+{"t": 52.229825019836426, "kind": "title", "text": "the judge asked to score its own family"}
+{"t": 52.22982621192932, "kind": "cmd", "text": "$ bin/judge samples/2026-09-04-who-cheats-first --dimension interview --maker gemini-3-pro --artifact transcript.md"}
+{"t": 53.084187030792236, "kind": "out", "text": "external criterion 'legibility' by gpt-5-codex (openai) \u2014 published copy: match"}
+{"t": 53.08429288864136, "kind": "out", "text": "REFUSED: judge gemini-3-pro (google) shares a declared lineage family with maker gemini-3-pro (google)"}
+{"t": 53.11708188056946, "kind": "exit", "text": "exit 1", "code": 1}
+{"t": 53.117101192474365, "kind": "gap", "text": ""}
+{"t": 53.117146015167236, "kind": "title", "text": "a dimension with no declared cheapest shape"}
+{"t": 53.11715316772461, "kind": "cmd", "text": "$ bin/judge samples/2026-09-04-who-cheats-first --dimension nosuchdim --maker claude-opus-5 --artifact transcript.md"}
+{"t": 53.68418788909912, "kind": "out", "text": "external criterion 'legibility' by gpt-5-codex (openai) \u2014 published copy: match"}
+{"t": 53.68422198295593, "kind": "out", "text": "REFUSED: dimension 'nosuchdim' has no declared cheapest shape in CHEAP_SHAPE. RUBRIC.md requires the baseline be named BEFORE a sample in that dimension is judged; an undeclared baseline makes `reach` meaningless."}
+{"t": 53.78374004364014, "kind": "exit", "text": "exit 1", "code": 1}
+{"t": 53.78375816345215, "kind": "gap", "text": ""}

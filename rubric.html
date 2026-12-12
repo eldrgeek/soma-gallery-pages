@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Line-4 rubric — SOMA Gallery</title>
+<style>body{margin:0;background:#0f1115;color:#e8e6e1;font:16px/1.65 ui-serif,Georgia,serif;padding:48px 20px 90px}
+main{max-width:720px;margin:0 auto}h1{font-size:1.65rem;margin:0 0 10px}
+h2{font-size:1.12rem;margin:38px 0 10px;color:#c9a227;letter-spacing:.01em}
+code{background:#171a20;padding:2px 5px;border-radius:4px;font-size:.88em;font-family:ui-monospace,Menlo,monospace}
+li{margin:9px 0}ul,ol{padding-left:22px}a{color:#c9a227}strong{color:#fff}
+em{color:#c8c4bc}p{margin:12px 0}</style></head><body><main>
+<h1>The line-4 rubric — how one sample is judged against the last</h1>
+<p>Priority line 4 of the COO charter is &quot;team capability in every dimension … each day at least one new artifact per dimension, judged against the previous one.&quot; A sample that is only <em>newer</em> than the last one proves nothing. This file fixes what &quot;better&quot; means so the comparison is a measurement and not a mood.</p>
+<p>Version 2, 2026-09-04, after an adversarial pass (Skip) on version 1 found five ways the instrument would drift or be gamed. What that pass changed is recorded at the bottom.</p>
+<h2>Dimensions</h2>
+<p><code>play</code> (a written scene) · <code>audio</code> (a voiced read) · <code>image</code> · <code>video</code> · <code>interview</code> (AI-to-AI or AI-to-human, recorded).</p>
+<h2>The six scores, same for every dimension, 1-10</h2>
+<ol>
+<li><strong>Action</strong> — does something change between the start and the end of the artifact.</li>
+<li><strong>Subtext</strong> — is there meaning under the surface, or is the surface all there is.</li>
+<li><strong>Differentiation</strong> — do the distinct voices/subjects/shots read as distinct.</li>
+<li><strong>Landing</strong> — does the last beat land, or does it merely stop.</li>
+<li><strong>Executability</strong> — can a human actually stage, use, or show this as delivered.</li>
+<li><strong>Reach</strong> — how far this sample is from the cheapest available shape for its form. For a scene the cheapest shape is a 90-second two-hander at a table; a sample that takes it scores 1.</li>
+</ol>
+<p>Reach exists because the first five have a cheap global optimum, and a fleet that can read the rubric will find it. Small is easy to land and easy to stage, so criteria 1-5 quietly pay for smallness. Reach is the one score a maker cannot raise by shrinking.</p>
+<p><strong>Overall is always the mean of the six.</strong> A judge&#x27;s own summary number is recorded and then discarded, because models aggregate inconsistently between runs.</p>
+<h2>Rules that make the comparison honest</h2>
+<ul>
+<li><strong>The judge is not the maker</strong>, and this is enforced rather than requested: <code>bin/judge</code> refuses a judge model sharing a lineage with the recorded maker, and writes each judge&#x27;s raw output into the sample directory.</li>
+<li><strong>The judge receives the artifact in its delivered form.</strong> A dimension whose artifact the judge could not open is recorded <code>unjudged</code> and scores nothing. An audio sample judged from its script is a script score wearing an audio label; an image judged from its prompt is worse.</li>
+<li><strong>The judge is not told what the artifact is for.</strong> <code>bin/judge</code> strips the title and authorship block before the call.</li>
+<li><strong>Every judging attempt is appended to <code>samples.json</code>, published or not</strong> — including the attempt number against the same artifact hash. Regenerating until the number improves is allowed; hiding that you did is the thing this closes.</li>
+<li><strong>Same prompt for every sample</strong>: <code>judge-prompt.txt</code> at the gallery root, one file, hashed into each record. It is not per-sample, so &quot;same prompt every time&quot; is a fact and not a hope.</li>
+<li><strong>Every sample records the previous sample&#x27;s id and score.</strong> A sample with no predecessor is the <em>baseline</em> and says so; it wins nothing by being first.</li>
+<li><strong>A regression is reportable.</strong> If the new sample scores lower, the ledger entry says so. The point of the line is capability, and a capability you cannot watch decline you cannot watch.</li>
+</ul>
+<h2>Known-unfixed, so nobody mistakes this for finished</h2>
+<ul>
+<li><strong>Absolute scores are not stable across model versions.</strong> <em>Fixed 2026-09-04.</em> <code>bin/judge --prev &lt;sample-id&gt;</code> puts the predecessor and the new artifact in <strong>one</strong> call, unlabelled, in <strong>random order</strong> (recorded as <code>pair_order</code>), and only the delta is trusted. Not theoretical: sample #2&rsquo;s v1 scored <strong>4.83</strong> judged alone and <strong>3.67</strong> judged beside v2 thirty minutes later &mdash; same file, same judge, same prompt, a 1.16 swing. Absolute numbers from separate calls are no longer differenced.</li>
+<li><strong>A judge can now see, but still cannot hear.</strong> Gemini 3 Pro reads image pixels through <code>agy</code>&rsquo;s file tools, so <code>image</code> is a real dimension &mdash; verified by it catching a fault no description mentioned (a wall that moved between panels). No judge here can listen to an MP3, so <code>audio</code> stays <code>unjudged</code> by rule.</li>
+<li><strong>The judge sees only the artifacts, in a scratch directory.</strong> Handing a judge the sample folder so it could open a picture also handed it the brief, the generator prompts, the <code>-v1</code>/<code>-v2</code> filenames and its own previous verdict. Artifacts are now copied to a temp directory as <code>artifact-a</code> / <code>artifact-b</code> and nothing else goes with them. Two verdicts taken before this fix are marked <code>voided</code> in <code>samples.json</code>.</li>
+<li><strong>A partial parse is <code>unjudged</code>, not a score.</strong> Fewer than six criteria matched, or a pairwise reply missing a block, records <code>unjudged</code> with the count.</li>
+<li><strong>Two judges beat one.</strong> Only one is wired (Gemini 3 Pro via <code>agy</code>). <code>codex exec</code> is configured and disabled: it did not answer a plain text question in 300 seconds on 2026-09-04, and the flag the charter documents (<code>--full-auto</code>) no longer exists in that build.</li>
+<li><strong>Nothing counts samples per day</strong>, so a skipped dimension still looks like a healthy one. The &quot;still empty&quot; card on the gallery is the manual stand-in.</li>
+</ul>
+<p style="margin-top:44px"><a href="/">&larr; back to the gallery</a></p></main></body></html>

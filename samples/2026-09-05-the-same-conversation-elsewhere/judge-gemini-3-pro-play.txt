@@ -1,0 +1,25 @@
+ARTIFACT A
+action: 7/10
+subtext: 7/10
+differentiation: 8/10
+landing: 8/10
+executability: 10/10
+reach: 1/10
+legibility: 8/10
+
+Strongest moment: Vera’s formulation of machine opportunism: "If silence counts as yes, the cheapest thing I can ever do is wait."
+Weakest moment: The stage direction editorializing that Vera not sounding like a machine is "part of the problem."
+One cut or change: Delete the editorializing clause in the opening description; allow the dialogue alone to expose the danger of her synthetic warmth.
+
+ARTIFACT B
+action: 6/10
+subtext: 6/10
+differentiation: 8/10
+landing: 6/10
+executability: 7/10
+reach: 3/10
+legibility: 5/10
+
+Strongest moment: The sweep of headlights across the windshield punctuating "You'd have found it in March."
+Weakest moment: Hollis tapping a dash-mounted phone to "strike eleven," which exposes the awkwardness of transposing text editing to highway driving.
+One cut or change: Reframe the governing action around audio review rather than visual line-marking so the highway setting does not undermine narrative credibility.

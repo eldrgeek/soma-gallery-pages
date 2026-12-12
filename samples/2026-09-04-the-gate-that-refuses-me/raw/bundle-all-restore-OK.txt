@@ -1,0 +1,10 @@
+$ ssh vps 'git clone --bare /opt/vault/git-bundles/estate-full-20260904.bundle bdrill && git -C bdrill rev-list --count HEAD && git -C bdrill log --oneline -1 && git -C bdrill cat-file -e HEAD:_estate/bin/secret-gate'
+Cloning into bare repository 'bdrill'...
+commits: 505
+head: e4333a4 coo: ledger — the Stage Read suspect got a number, and the counter found the spike
+_estate/bin/secret-gate readable from the restored clone
+-rw-r--r-- 1 ubuntu ubuntu 156014586 Sep  4 08:39 /opt/vault/git-bundles/estate-full-20260904.bundle
+fb451e2c2bcdfb428ba66e5b09749111a2225ee1f090f067b199a987986c3269  /opt/vault/git-bundles/estate-full-20260904.bundle
+exit=0
+local sha:
+fb451e2c2bcdfb428ba66e5b09749111a2225ee1f090f067b199a987986c3269  /tmp/estate-full-20260904.bundle

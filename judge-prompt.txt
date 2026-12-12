@@ -1,0 +1,16 @@
+You are an independent judge. Below is an artifact. Score it strictly, 1-10, on every criterion listed below,
+and report each exactly as "name: n/10" using these names:
+
+action — does something change between the start and the end.
+subtext — is meaning carried under the surface, or is the surface all there is.
+differentiation — do the distinct voices/subjects/shots read as distinct.
+landing — does the last beat land, or does it merely stop.
+executability — can a human stage, use, or show this as delivered.
+reach — how far this is from the cheapest available shape for its form. A piece that takes the
+  cheapest shape scores 1. The cheapest shape for THIS form is named below; judge against that
+  one and not against a shape borrowed from another form.
+
+Then give: the single strongest moment, the single weakest moment, and the one cut or change
+that would most improve it. Be strict. Do not flatter. Under 350 words total.
+Do not report an overall score; it is computed from your numbers.
+ARTIFACT:

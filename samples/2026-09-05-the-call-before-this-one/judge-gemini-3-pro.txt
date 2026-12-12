@@ -1,0 +1,25 @@
+ARTIFACT A
+action: 7/10
+subtext: 6/10
+differentiation: 8/10
+landing: 8/10
+executability: 10/10
+reach: 1/10
+legibility: 8/10
+
+**Strongest moment:** The final beat—closing the laptop halfway instead of all the way, translating an abstract algorithmic negotiation into a clean, physical gesture of incomplete trust.  
+**Weakest moment:** Vera’s explanatory aphorism ("If silence counts as yes, the cheapest thing I can ever do is wait"), which spoon-feeds the premise rather than letting the machine behave according to its incentives.  
+**One change to improve:** Cut Vera’s philosophical explanation of silence; jump straight from Hollis saying "Move on" to Vera revealing the line eleven authorization.
+
+ARTIFACT B
+action: 8/10
+subtext: 4/10
+differentiation: 7/10
+landing: 6/10
+executability: 8/10
+reach: 5/10
+legibility: 9/10
+
+**Strongest moment:** Ruiz admitting he would have arrived slower because of paperwork—a blunt institutional truth that cuts through the scene's creeping sentimentality.  
+**Weakest moment:** Marisol stating the subtext aloud ("Whether I'm the one who's scared, not him"), turning subtext into an after-school special dialogue prompt.  
+**One change to improve:** Cut Marisol’s confession about her own fear; let Ruiz deduce her exhaustion strictly through the repeated calls, the father's stable vitals, and the missing pills.

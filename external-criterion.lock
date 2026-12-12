@@ -1,0 +1,6 @@
+{
+  "_": "The seal. bin/judge checks the local file against `sha256` here AND against the bytes served at `published_url`. Both must match or no sample is judged at all.",
+  "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+  "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+  "sealed_utc": "2026-09-04T05:52:57Z"
+}

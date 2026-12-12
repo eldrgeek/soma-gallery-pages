@@ -1,0 +1,21 @@
+ARTIFACT A
+action: 3/10
+subtext: 4/10
+differentiation: 7/10
+landing: 3/10
+executability: 3/10
+reach: 2/10
+Strongest moment: The stark chromatic split contrasting the sterile cyan workstation with the warm amber interior.
+Weakest moment: The jagged torn-paper seam, an illustrative gimmick that destroys spatial logic and theatrical coherence.
+One change: Reconcile the conflicting wall architecture (door relocation and sudden window) into a single physical set that transforms via lighting rather than an unstageable graphic cut.
+
+ARTIFACT B
+action: 2/10
+subtext: 7/10
+differentiation: 6/10
+landing: 7/10
+executability: 9/10
+reach: 2/10
+Strongest moment: The lighting gradient across the floor, connecting the cold entryway shadow to the warm sunlight hitting the empty chair.
+Weakest moment: The centered overhead pendant, which forces a static, symmetrical balance across the two-hander staging.
+One change: Shift the table and overhead fixture off-center to break the rigid symmetry and heighten dramatic tension between the two seated positions.

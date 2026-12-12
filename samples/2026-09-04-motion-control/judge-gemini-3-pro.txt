@@ -1,0 +1,4 @@
+I have launched the frame extraction and comparison task and will wait for it to finish.
+I will wait for the task to complete.
+I will wait for the analysis task to complete.
+I will wait for the exact frame search to complete.

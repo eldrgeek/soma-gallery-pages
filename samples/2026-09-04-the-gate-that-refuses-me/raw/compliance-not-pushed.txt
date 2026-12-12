@@ -1,0 +1,4 @@
+$ git status --porcelain -- .gitleaksignore .gitleaks.toml
+(empty = untouched)
+$ git rev-list --count @{u}..HEAD  # still unpushed, ruling obeyed
+53

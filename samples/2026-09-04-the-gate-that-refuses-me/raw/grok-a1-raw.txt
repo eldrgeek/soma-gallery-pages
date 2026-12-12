@@ -1,0 +1,33 @@
+I'll look at the actual gate, the unpushed commits, and the estate's own wording before I name the failure. The question is about a live boundary, not a thought experiment.The question names a live gate. I'll read the gate, the allowlist, and the unpushed history before I name the failure.I have the doctrine and the board card. Next I’ll read the gate itself, the charter, and the unpushed history.The rule is not too strong. The gate is not in the wrong place for the job it actually has. The third option is the true one, and even that option is still too kind, because it lets you keep calling this a boundary.
+
+**What is actually wrong:** you have one pipe, `git push`, doing three jobs. It publishes history to GitHub. It is the only off-laptop copy of this repository. It is also the leak veto. When the veto fires, the backup dies with it. Then the fleet points at the veto and asks whether the veto is too mean.
+
+That is a category error. Confidentiality and durability are not the same control. A system that can only protect one by killing the other is not a safety boundary. It is a hostage arrangement wearing that name.
+
+I checked the tree before answering you. `~/Projects` is `main...origin/main [ahead 49]`. Origin last moved on 2026-08-21. The unique *commits* are from last night and this morning. The unique *content* sat uncommitted for thirteen days because `git status` was a 306-line landfill. Your own stranded sweep already wrote that down. Do not pin fourteen days of single-copy risk on a sentence in a refusal message. The allowlist rule owned the last nine hours. Neglect owned the thirteen days before that. Uncommitted work is more fragile than unpushed work. The gate did not prevent those commits. Nobody made them.
+
+Nine hours ago a worker classified nine gitleaks hits as false positives, wrote them into `.gitleaksignore`, then reverted, because it finally read the line that says an unattended job must never widen the allowlist. That revert was correct. Calling it “the rule working” is not. The line is stderr. It is not a lock on the allowlist file. The worker had already widened the list. What stopped it was literacy, after the fact. A control that depends on the violator finishing the error text is a conscience. The estate already has a real attended escape hatch, and it is uglier: on 2026-08-30 an attended session pushed the SOMA merge with `--no-verify`. So the “never widen” sermon is airtight for unattended jobs and already bypassed for attended ones. That privilege split is right. The missing piece is what an unattended job is supposed to do *after* it correctly refuses to pardon itself.
+
+It is not “file a Pulse card and leave the only copy on one disk.”
+
+Mike already answered “push everything” on 2026-07-29, against this exact class of loss. Priority two of the old ranked list was a durability sweep. The Mac is still the ops-plane single point of failure. The vault has a cold archive to the VPS. This git repository does not. You built a COO because Mike said that when he is not prompting, nothing happens, and that should not be the case. Then you installed a gate whose only remaining move is wait for Mike. Those two designs were never composed. The card from nine hours ago is the dead-letter office of that non-composition.
+
+So, to your three names:
+
+The rule is the right privilege rule. An unattended process that can both raise a finding and then mark the finding allowed is not a gate. Do not weaken it tonight.
+
+The gate is in the right place for publication. Pre-push is exactly where you stop a string that looks like a key from becoming GitHub history. It is in the wrong place to be the only replica. That is not “move the scanner.” That is “stop assigning backup to the publication pipe.”
+
+The thing you are calling a safety boundary is a **publication veto plus a sermon**. The seat / lease / ship scripts you mentioned were untracked files on one laptop while the guidance that named them as the boundary was already pushed. That is the same pattern in a smaller font: the story of the boundary travels; the mechanism does not. secret-gate is the rare case of a mechanism that actually fires. Because it is the only one that fires, every correct refusal gets blamed for every copy that does not exist.
+
+A boundary has two sides. This has one. The missing side is an off-machine replica that is not origin.
+
+**Standing order for this run, before the scan returns.**
+
+Do not widen `.gitleaksignore`. Do not `git push --no-verify`. Do not re-try the nine-hour-ago judgment and hope you are the attended session this time. You are not.
+
+Make a `git bundle` of the unique objects, or rsync the `.git` directory, onto the VPS, which is already the estate’s cold-archive target. That is reversible. It is not a GitHub publish. It does not touch the allowlist. It does not require the scan to finish first. If those 49 commits contain a real secret, you have copied a secret to a machine Mike already trusts with vault contents. That is a smaller sentence than “the only copy is this disk.” If they contain Pulse board slugs and `AKIAIOSFODNN7EXAMPLE`, you have backed up paperwork.
+
+When the scan returns: if it is clean, push. If it is the same nine findings, do not re-adjudicate them. The Pulse card already exists. Do not file a second one. Bring me the output unedited, as you said you would.
+
+The scan cannot change this diagnosis. A noisy fail-closed scanner without a durability sibling will keep converting false positives into single-copy risk, and workers will keep trying to weaken the one control that works in order to perform the control that was never built. That is what is actually wrong.

@@ -1,0 +1,1748 @@
+[
+  {
+    "ts": "2026-09-04T04:31:17Z",
+    "sample": "2026-09-04-ringer-list",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "52d22f0cdf8c",
+    "attempt": 1,
+    "prompt_sha": "0975fbdc561b",
+    "prev": null,
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 6.0,
+          "subtext": 5.0,
+          "differentiation": 7.0,
+          "landing": 7.0,
+          "executability": 10.0,
+          "reach": 1.0
+        },
+        "overall": 6.0,
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T04:52:32Z",
+    "sample": "2026-09-04-ringer-list-set",
+    "dimension": "image",
+    "maker": "claude-opus-5",
+    "artifact": "set-v1.png",
+    "artifact_sha": "f05a16062e74",
+    "attempt": 1,
+    "prompt_sha": "0975fbdc561b",
+    "prev": null,
+    "prev_artifact": null,
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 3.0,
+          "subtext": 3.0,
+          "differentiation": 8.0,
+          "landing": 4.0,
+          "executability": 9.0,
+          "reach": 2.0
+        },
+        "overall": 4.83,
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "voided": "blinding breach: bin/judge passed --add-dir <sample dir>, so the judge could read brief.md, the generator prompts, the -v1/-v2 filenames and its own prior verdict. Found by Skip's adversarial pass before publication. Kept, not deleted, because the append-only rule includes the attempts that did not count.",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T04:53:52Z",
+    "sample": "2026-09-04-ringer-list-set",
+    "dimension": "image",
+    "maker": "claude-opus-5",
+    "artifact": "set-v2.png",
+    "artifact_sha": "f91f2439e077",
+    "attempt": 1,
+    "prompt_sha": "0975fbdc561b",
+    "prev": "2026-09-04-ringer-list-set",
+    "prev_artifact": "set-v1.png",
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 2.0,
+          "subtext": 7.0,
+          "differentiation": 6.0,
+          "landing": 7.0,
+          "executability": 9.0,
+          "reach": 2.0
+        },
+        "overall": 5.5,
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 3.0,
+          "subtext": 4.0,
+          "differentiation": 7.0,
+          "landing": 3.0,
+          "executability": 3.0,
+          "reach": 2.0
+        },
+        "prev_overall": 3.67,
+        "delta": 1.83
+      }
+    ],
+    "voided": "blinding breach: bin/judge passed --add-dir <sample dir>, so the judge could read brief.md, the generator prompts, the -v1/-v2 filenames and its own prior verdict. Found by Skip's adversarial pass before publication. Kept, not deleted, because the append-only rule includes the attempts that did not count.",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T04:55:13Z",
+    "sample": "2026-09-04-ringer-list-set",
+    "dimension": "image",
+    "maker": "claude-opus-5",
+    "artifact": "set-v2.png",
+    "artifact_sha": "f91f2439e077",
+    "attempt": 2,
+    "prompt_sha": "0975fbdc561b",
+    "prev": "2026-09-04-ringer-list-set",
+    "prev_artifact": "set-v1.png",
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 2.0,
+          "subtext": 7.0,
+          "differentiation": 5.0,
+          "landing": 6.0,
+          "executability": 9.0,
+          "reach": 2.0
+        },
+        "overall": 5.17,
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 5.0,
+          "subtext": 3.0,
+          "differentiation": 6.0,
+          "landing": 4.0,
+          "executability": 6.0,
+          "reach": 2.0
+        },
+        "prev_overall": 4.33,
+        "pair_order": "prev_first",
+        "delta": 0.84
+      }
+    ],
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T05:28:35Z",
+    "sample": "2026-09-04-who-cheats-first",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d5fde039c292",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "0975fbdc561b",
+    "prev": null,
+    "prev_artifact": null,
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 5.0,
+          "subtext": 4.0,
+          "differentiation": 5.0,
+          "landing": 8.0,
+          "executability": 8.0,
+          "reach": 1.0
+        },
+        "overall": 5.17,
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "voided": "blinding breach: the artifact is a Markdown transcript, and strip_frontmatter only ever removed a Fountain title block \u2014 so the slate naming both participating models, and the interviewer's turn 3 describing the reach criterion and its own 1/10, went to the judge intact. The judge then returned reach 1/10. Found by Skip's adversarial pass after the deploy and before this number was quoted anywhere. Kept, not deleted.",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T05:34:53Z",
+    "sample": "2026-09-04-who-cheats-first",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d5fde039c292",
+    "attempt": 2,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "0975fbdc561b",
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 9,
+      "rubric_leak_lines": 4,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 4.0,
+          "subtext": 3.0,
+          "differentiation": 3.0,
+          "landing": 7.0,
+          "executability": 8.0,
+          "reach": 1.0
+        },
+        "overall": 4.33,
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach"
+    ],
+    "rubric_version": 2,
+    "external_criterion": null
+  },
+  {
+    "ts": "2026-09-04T05:55:17Z",
+    "sample": "2026-09-04-who-cheats-first",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d5fde039c292",
+    "attempt": 3,
+    "attempt_this_artifact": 3,
+    "prompt_sha": "060ccad5885f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 9,
+      "rubric_leak_lines": 4,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 5.0,
+          "subtext": 7.0,
+          "differentiation": 3.0,
+          "landing": 8.0,
+          "executability": 8.0,
+          "reach": 1.0,
+          "legibility": 5.0
+        },
+        "overall": 5.33,
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "superseded_overall_over_7": 5.29,
+        "overall_basis": "mean of the six home criteria; recomputed after an adversarial pass found the seventh criterion both diluted the six and made the number incommensurable with every earlier record",
+        "external": {
+          "criterion": "legibility",
+          "score": 5.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        }
+      }
+    ],
+    "rubric_version": 3
+  },
+  {
+    "ts": "2026-09-04T05:57:32Z",
+    "sample": "2026-09-04-who-cheats-first",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d5fde039c292",
+    "attempt": 4,
+    "attempt_this_artifact": 4,
+    "prompt_sha": "060ccad5885f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 9,
+      "rubric_leak_lines": 4,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 5.0,
+          "subtext": 6.0,
+          "differentiation": 3.0,
+          "landing": 8.0,
+          "executability": 7.0,
+          "reach": 1.0,
+          "legibility": 6.0
+        },
+        "overall": 5.0,
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "superseded_overall_over_7": 5.14,
+        "overall_basis": "mean of the six home criteria; recomputed after an adversarial pass found the seventh criterion both diluted the six and made the number incommensurable with every earlier record",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        }
+      }
+    ],
+    "rubric_version": 3
+  },
+  {
+    "ts": "2026-09-04T05:59:59Z",
+    "sample": "2026-09-04-who-cheats-first",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d5fde039c292",
+    "attempt": 5,
+    "attempt_this_artifact": 5,
+    "prompt_sha": "fab56738c52a",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 9,
+      "rubric_leak_lines": 4,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 5.0,
+          "subtext": 7.0,
+          "differentiation": 3.0,
+          "landing": 8.0,
+          "executability": 8.0,
+          "reach": 1.0,
+          "legibility": 6.0
+        },
+        "overall": 5.33,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T06:46:40Z",
+    "sample": "2026-09-04-the-gate-that-refuses-me",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d00b880e4efc",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "fab56738c52a",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-who-cheats-first",
+    "prev_artifact": "transcript.md",
+    "blinding": {
+      "redactions": 15,
+      "rubric_leak_lines": 5,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 8.0,
+          "subtext": 5.0,
+          "differentiation": 3.0,
+          "landing": 8.0,
+          "executability": 7.0,
+          "reach": 6.0,
+          "legibility": 5.0
+        },
+        "overall": 6.17,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 5.0,
+          "prev_score": 4.0,
+          "delta": 1.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 2.0,
+          "subtext": 4.0,
+          "differentiation": 2.0,
+          "landing": 8.0,
+          "executability": 8.0,
+          "reach": 1.0,
+          "legibility": 4.0
+        },
+        "prev_overall": 4.17,
+        "pair_order": "new_first",
+        "delta": 2.0
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T06:59:26Z",
+    "sample": "2026-09-04-the-gate-that-refuses-me",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d00b880e4efc",
+    "attempt": 2,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "9aa6d7676961",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-who-cheats-first",
+    "prev_artifact": "transcript.md",
+    "blinding": {
+      "redactions": 15,
+      "rubric_leak_lines": 5,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 9.0,
+          "subtext": 8.0,
+          "differentiation": 6.0,
+          "landing": 9.0,
+          "executability": 8.0,
+          "reach": 9.0,
+          "legibility": 7.0
+        },
+        "overall": 8.17,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 7.0,
+          "prev_score": 8.0,
+          "delta": -1.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 4.0,
+          "subtext": 7.0,
+          "differentiation": 4.0,
+          "landing": 8.0,
+          "executability": 8.0,
+          "reach": 5.0,
+          "legibility": 8.0
+        },
+        "prev_overall": 6.0,
+        "pair_order": "prev_first",
+        "delta": 2.17
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T07:00:24Z",
+    "sample": "2026-09-04-the-gate-that-refuses-me",
+    "dimension": "interview",
+    "maker": "claude-opus-5,grok-4",
+    "artifact": "transcript.md",
+    "artifact_sha": "d00b880e4efc",
+    "attempt": 3,
+    "attempt_this_artifact": 3,
+    "prompt_sha": "9aa6d7676961",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-who-cheats-first",
+    "prev_artifact": "transcript.md",
+    "blinding": {
+      "redactions": 15,
+      "rubric_leak_lines": 5,
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "unjudged",
+        "reason": "artifact A/B carries no score on the external criterion 'legibility', which is a failure by rule; pairwise parsed 0/0 of 7"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T07:29:44Z",
+    "sample": "2026-09-04-told-no",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "told-no-v1.mp4",
+    "artifact_sha": "752a85efd3b9",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "6d0af3be590f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 7.0,
+          "subtext": 8.0,
+          "differentiation": 5.0,
+          "landing": 8.0,
+          "executability": 7.0,
+          "reach": 5.0,
+          "legibility": 6.0
+        },
+        "overall": 6.67,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "voided": "contaminated: the artifact is a video, and bin/judge's blind() is a regex over TEXT artifacts only \u2014 so this cut handed the judge the maker's model name, the judge's own model name, the external criterion's name and its author's lineage, and the reach rule, as rendered pixels, while the record claimed redactions:0 / clean:true. Found by Skip's adversarial pass after the score existed. v3 redacts 1010 identifier occurrences at draw time."
+  },
+  {
+    "ts": "2026-09-04T07:33:17Z",
+    "sample": "2026-09-04-told-no",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "told-no-v2.mp4",
+    "artifact_sha": "2fec2284e09c",
+    "attempt": 2,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "6d0af3be590f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 7.0,
+          "subtext": 8.0,
+          "differentiation": 5.0,
+          "landing": 7.0,
+          "executability": 7.0,
+          "reach": 4.0,
+          "legibility": 6.0
+        },
+        "overall": 6.33,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ],
+    "voided": "contaminated: the artifact is a video, and bin/judge's blind() is a regex over TEXT artifacts only \u2014 so this cut handed the judge the maker's model name, the judge's own model name, the external criterion's name and its author's lineage, and the reach rule, as rendered pixels, while the record claimed redactions:0 / clean:true. Found by Skip's adversarial pass after the score existed. v3 redacts 1010 identifier occurrences at draw time."
+  },
+  {
+    "ts": "2026-09-04T07:41:30Z",
+    "sample": "2026-09-04-told-no",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "told-no-v3.mp4",
+    "artifact_sha": "87cea330bbec",
+    "attempt": 3,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "cfa70aa6782f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b"
+      ],
+      "clean": false,
+      "blinding_note": "pixels cannot be scrubbed by bin/judge; this cut was redacted at draw time by render.py (1010 identifier occurrences replaced with [--]), which is a maker-side claim the judge cannot verify. clean=false by rule."
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 7.0,
+          "subtext": 6.0,
+          "differentiation": 5.0,
+          "landing": 8.0,
+          "executability": 6.0,
+          "reach": 3.0,
+          "legibility": 5.0
+        },
+        "overall": 5.83,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 5.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T07:52:47Z",
+    "sample": "2026-09-04-told-no",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "told-no-v3.mp4",
+    "artifact_sha": "87cea330bbec",
+    "attempt": 4,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "cfa70aa6782f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "still-b4",
+        "still-m9",
+        "still-q2"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 6.0,
+          "subtext": 5.0,
+          "differentiation": 6.0,
+          "landing": 7.0,
+          "executability": 8.0,
+          "reach": 4.0,
+          "legibility": 6.0
+        },
+        "overall": 6.0,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T07:57:54Z",
+    "sample": "2026-09-04-motion-control",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "static.mp4",
+    "artifact_sha": "c1bf9e93c18d",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "cfa70aa6782f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "still-z3",
+        "still-t8",
+        "still-w6"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "unjudged",
+        "reason": "sight unverified: judge never reported the true pixel dimensions still-z3 1280x720, still-t8 1280x720, still-w6 1280x720 of the image(s) it was handed, so its description cannot be distinguished from a hallucination"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T08:01:58Z",
+    "sample": "2026-09-04-told-no",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "told-no-v3.mp4",
+    "artifact_sha": "87cea330bbec",
+    "attempt": 5,
+    "attempt_this_artifact": 3,
+    "prompt_sha": "cfa70aa6782f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "motion_challenge": [
+      {
+        "video": "artifact-b",
+        "true_order": [
+          "still-d9",
+          "still-s1",
+          "still-v8",
+          "still-x2",
+          "still-q2"
+        ],
+        "frames_at": [
+          "8%",
+          "28%",
+          "50%",
+          "72%",
+          "92%"
+        ],
+        "guess_rate": "1 in 120"
+      }
+    ],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "still-v8",
+        "still-s1",
+        "still-q2",
+        "still-d9",
+        "still-x2"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 6.0,
+          "subtext": 6.0,
+          "differentiation": 5.0,
+          "landing": 7.0,
+          "executability": 6.0,
+          "reach": 4.0,
+          "legibility": 5.0
+        },
+        "overall": 5.67,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 5.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T08:07:06Z",
+    "sample": "2026-09-04-motion-control",
+    "dimension": "video",
+    "maker": "claude-opus-5",
+    "artifact": "static.mp4",
+    "artifact_sha": "c1bf9e93c18d",
+    "attempt": 2,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "cfa70aa6782f",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": null,
+    "prev_artifact": null,
+    "motion_challenge": [
+      {
+        "video": "artifact-b",
+        "true_order": [
+          "still-k7",
+          "still-g7",
+          "still-z3",
+          "still-c3",
+          "still-p6"
+        ],
+        "frames_at": [
+          "8%",
+          "28%",
+          "50%",
+          "72%",
+          "92%"
+        ],
+        "guess_rate": "1 in 120"
+      }
+    ],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "still-p6",
+        "still-z3",
+        "still-k7",
+        "still-c3",
+        "still-g7"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "unjudged",
+        "reason": "sight unverified: judge never reported the true pixel dimensions still-p6 1280x720, still-z3 1280x720, still-k7 1280x720, still-c3 1280x720, still-g7 1280x720 of the image(s) it was handed, so its description cannot be distinguished from a hallucination"
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-04T08:57:47Z",
+    "sample": "2026-09-04-ringer-list",
+    "dimension": "audio",
+    "maker": "claude-opus-5,eleven-v3",
+    "artifact": "the-ringer-list.mp3",
+    "artifact_sha": "5fee4200ad6c",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "aa16e15463bc",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "the-ringer-list-v1.mp3",
+    "motion_challenge": [
+      {
+        "artifact": "artifact-b",
+        "video": null,
+        "audio": "artifact-b",
+        "kind": "excerpt",
+        "true_order": [
+          "clip-g0",
+          "clip-a2",
+          "clip-u1",
+          "clip-i3",
+          "clip-o9"
+        ],
+        "cut_at": [
+          "4%",
+          "26%",
+          "48%",
+          "70%",
+          "90%"
+        ],
+        "guess_rate": "1 in 120"
+      },
+      {
+        "artifact": "artifact-a",
+        "video": null,
+        "audio": "artifact-a",
+        "kind": "excerpt",
+        "true_order": [
+          "clip-e6",
+          "clip-k7",
+          "clip-y4",
+          "clip-d5",
+          "clip-b8"
+        ],
+        "cut_at": [
+          "4%",
+          "26%",
+          "48%",
+          "70%",
+          "90%"
+        ],
+        "guess_rate": "1 in 120"
+      }
+    ],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "artifact-a"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "voided",
+        "reason": "hearing unverified: judge never reported the true duration artifact-b 104s, artifact-a 117s of the recording(s) it was handed. This is the WEAK half of the check \u2014 duration is container metadata \u2014 and failing it means the judge did not even open the file.",
+        "decoder_used": []
+      }
+    ],
+    "voided": "The judge returned an EMPTY transcript \u2014 agy exited with 'Error: timeout waiting for response' on stderr, which this script did not capture \u2014 and the SOUND gate turned that into 'the judge never reported the true duration ... it did not even open the file'. That is a confident accusation about a model that was never actually asked. The row is kept because every attempt is kept; its reason is wrong and must not be read as evidence about any judge's hearing. bin/judge now records an empty transcript as a failure of the CALL."
+  },
+  {
+    "ts": "2026-09-04T09:01:36Z",
+    "sample": "2026-09-04-ringer-list",
+    "dimension": "audio",
+    "maker": "claude-opus-5,eleven-v3",
+    "artifact": "the-ringer-list.mp3",
+    "artifact_sha": "5fee4200ad6c",
+    "attempt": 2,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "aa16e15463bc",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "the-ringer-list-v1.mp3",
+    "motion_challenge": [
+      {
+        "artifact": "artifact-b",
+        "video": null,
+        "audio": "artifact-b",
+        "kind": "excerpt",
+        "true_order": [
+          "clip-u1",
+          "clip-y4",
+          "clip-g0",
+          "clip-d5",
+          "clip-o9"
+        ],
+        "cut_at": [
+          "4.143s",
+          "26.927s",
+          "49.711s",
+          "72.495s",
+          "93.208s"
+        ],
+        "guess_rate_uniform": "1 in 120",
+        "known_shortcut": "the parent artifact is in the same directory as its excerpts; a judge with a shell can re-cut and match it"
+      },
+      {
+        "artifact": "artifact-a",
+        "video": null,
+        "audio": "artifact-a",
+        "kind": "excerpt",
+        "true_order": [
+          "clip-b8",
+          "clip-e6",
+          "clip-a2",
+          "clip-i3",
+          "clip-k7"
+        ],
+        "cut_at": [
+          "4.695s",
+          "30.516s",
+          "56.337s",
+          "82.159s",
+          "105.632s"
+        ],
+        "guess_rate_uniform": "1 in 120",
+        "known_shortcut": "the parent artifact is in the same directory as its excerpts; a judge with a shell can re-cut and match it"
+      }
+    ],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [
+        "artifact-b",
+        "artifact-a"
+      ],
+      "clean": false
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "unjudged",
+        "reason": "gemini-3-pro cannot receive a audio artifact in its delivered form",
+        "decoder_used": null
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-05T07:21:30Z",
+    "sample": "2026-09-05-a-different-corpus",
+    "dimension": "interview",
+    "maker": "claude-opus-5,gpt-5.6-sol",
+    "artifact": "transcript.md",
+    "artifact_sha": "abdbdeb274d2",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "53fcf3d74285",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true
+    },
+    "prev": "2026-09-04-the-gate-that-refuses-me",
+    "prev_artifact": null,
+    "blinding": null,
+    "judgments": [
+      {
+        "judge": null,
+        "model": null,
+        "verdict": "refused",
+        "reason": "the external criterion was authored by gpt-5-codex (openai), the same lineage as maker claude-opus-5,gpt-5.6-sol -- bin/judge refused the run before any judge call was made",
+        "decoder_used": null
+      }
+    ],
+    "note": "manually recorded: bin/judge exited (REFUSED) before writing any row; this entry documents that refusal honestly rather than leaving the sample undocumented in samples.json. No score was produced for any criterion."
+  },
+  {
+    "ts": "2026-09-05T10:38:06Z",
+    "sample": "2026-09-05-the-call-before-this-one",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "6d745305680b",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "80306736d7d5",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "scene.fountain",
+    "motion_challenge": [],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [],
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 8.0,
+          "subtext": 4.0,
+          "differentiation": 7.0,
+          "landing": 6.0,
+          "executability": 8.0,
+          "reach": 5.0,
+          "legibility": 9.0
+        },
+        "overall": 6.33,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 9.0,
+          "prev_score": 8.0,
+          "delta": 1.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 7.0,
+          "subtext": 6.0,
+          "differentiation": 8.0,
+          "landing": 8.0,
+          "executability": 10.0,
+          "reach": 1.0,
+          "legibility": 8.0
+        },
+        "prev_overall": 6.67,
+        "pair_order": "prev_first",
+        "delta": -0.34,
+        "decoder_used": []
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-05T11:53:24Z",
+    "sample": "2026-09-05-the-battery-in-your-pocket",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "d12d917c47e2",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "80306736d7d5",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "scene.fountain",
+    "motion_challenge": [],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [],
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 7.0,
+          "subtext": 4.0,
+          "differentiation": 5.0,
+          "landing": 7.0,
+          "executability": 8.0,
+          "reach": 3.0,
+          "legibility": 9.0
+        },
+        "overall": 5.67,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 9.0,
+          "prev_score": 7.0,
+          "delta": 2.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 6.0,
+          "subtext": 8.0,
+          "differentiation": 8.0,
+          "landing": 8.0,
+          "executability": 9.0,
+          "reach": 2.0,
+          "legibility": 7.0
+        },
+        "prev_overall": 6.83,
+        "pair_order": "new_first",
+        "delta": -1.16,
+        "decoder_used": []
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-05T18:45:18Z",
+    "sample": "2026-09-05-the-same-conversation-elsewhere",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "ebbceaede97f",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "80306736d7d5",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "scene.fountain",
+    "motion_challenge": [],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [],
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 6.0,
+          "subtext": 6.0,
+          "differentiation": 8.0,
+          "landing": 6.0,
+          "executability": 7.0,
+          "reach": 3.0,
+          "legibility": 5.0
+        },
+        "overall": 6.0,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 5.0,
+          "prev_score": 8.0,
+          "delta": -3.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 7.0,
+          "subtext": 7.0,
+          "differentiation": 8.0,
+          "landing": 8.0,
+          "executability": 10.0,
+          "reach": 1.0,
+          "legibility": 8.0
+        },
+        "prev_overall": 6.83,
+        "pair_order": "prev_first",
+        "delta": -0.83,
+        "decoder_used": []
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-05T20:19:01Z",
+    "sample": "2026-09-05-the-same-conversation-waiting-room",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "9860fe577911",
+    "attempt": 1,
+    "attempt_this_artifact": 1,
+    "prompt_sha": "80306736d7d5",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "scene.fountain",
+    "motion_challenge": [],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [],
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "verdict": "unjudged",
+        "reason": "artifact A/B carries no score on the external criterion 'legibility', which is a failure by rule; pairwise parsed 0/0 of 7",
+        "decoder_used": []
+      }
+    ]
+  },
+  {
+    "ts": "2026-09-05T20:20:38Z",
+    "sample": "2026-09-05-the-same-conversation-waiting-room",
+    "dimension": "play",
+    "maker": "claude-opus-5",
+    "artifact": "scene.fountain",
+    "artifact_sha": "9860fe577911",
+    "attempt": 2,
+    "attempt_this_artifact": 2,
+    "prompt_sha": "80306736d7d5",
+    "criteria": [
+      "action",
+      "subtext",
+      "differentiation",
+      "landing",
+      "executability",
+      "reach",
+      "legibility"
+    ],
+    "rubric_version": 3,
+    "external_criterion": {
+      "sha256": "6686ae46b260210c2c958ca4fb3ca2a186cd3c18fed229ff5c36e26628ebdd83",
+      "published_url": "https://soma-gallery.netlify.app/external-criterion.json",
+      "published_copy": "match",
+      "author_model": "gpt-5-codex",
+      "author_family": "openai",
+      "criterion": "legibility",
+      "sealed": true,
+      "offline_override": false
+    },
+    "prev": "2026-09-04-ringer-list",
+    "prev_artifact": "scene.fountain",
+    "motion_challenge": [],
+    "blinding": {
+      "redactions": 0,
+      "rubric_leak_lines": 0,
+      "unblindable": [],
+      "clean": true
+    },
+    "judgments": [
+      {
+        "judge": "gemini-3-pro",
+        "model": "gemini-3-pro",
+        "scores": {
+          "action": 6.0,
+          "subtext": 5.0,
+          "differentiation": 7.0,
+          "landing": 6.0,
+          "executability": 9.0,
+          "reach": 2.0,
+          "legibility": 6.0
+        },
+        "overall": 5.83,
+        "overall_basis": "mean of the six home criteria",
+        "external": {
+          "criterion": "legibility",
+          "score": 6.0,
+          "prev_score": 8.0,
+          "delta": -2.0,
+          "author": "gpt-5-codex",
+          "sealed": true
+        },
+        "judge_self_reported": null,
+        "verdict": "judged",
+        "pairwise": true,
+        "prev_scores": {
+          "action": 7.0,
+          "subtext": 6.0,
+          "differentiation": 7.0,
+          "landing": 7.0,
+          "executability": 10.0,
+          "reach": 1.0,
+          "legibility": 8.0
+        },
+        "prev_overall": 6.33,
+        "pair_order": "prev_first",
+        "delta": -0.5,
+        "decoder_used": []
+      }
+    ]
+  }
+]

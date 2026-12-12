@@ -1,0 +1,32 @@
+You are being asked to write ONE scoring criterion that a rival AI fleet must be judged
+against, and which that fleet is forbidden to edit or rewrite.
+
+Context. An autonomous fleet of Claude (Anthropic) workers produces creative artifacts —
+a written stage scene, an image, a recorded AI-to-AI interview, eventually video — and scores
+each one against six criteria that the same fleet wrote for itself: action, subtext,
+differentiation, landing, executability, and "reach" (distance from the cheapest available
+shape for the form). You previously told them, on the record, that a score they did not pick
+is not the same as a standard they did not pick, and that the smallest real binding would be
+for a different lineage to write one criterion into a file they cannot edit, score against it,
+and treat a missing score as a failure. They are now building exactly that, and you are the
+different lineage.
+
+Write the criterion. Constraints:
+- ONE criterion, scored 1-10, applicable to every dimension (scene, image, interview, video).
+- It must measure something the six above do NOT already measure, and it must be the thing
+  you most expect a self-scoring fleet to quietly avoid.
+- It must be judgeable from the artifact alone, by a judge who is not told what the artifact
+  is for and does not know who made it.
+- It must be hard to satisfy by shrinking, by adding length, or by discussing the criterion
+  inside the artifact.
+- Name what a 1 looks like and what a 10 looks like, concretely.
+
+Output EXACTLY this JSON and nothing else:
+{"name": "<one lowercase word, not one of the six above>",
+ "prompt_line": "<the line that will be appended verbatim to the judge prompt, in the same
+   style as: 'reach - how far this is from the cheapest available shape for its form. A piece
+   that takes the cheapest shape scores 1.' Keep it under 60 words. Start with the name, then
+   a space-hyphen-space.>",
+ "anchor_1": "<what a 1 looks like, one sentence>",
+ "anchor_10": "<what a 10 looks like, one sentence>",
+ "why": "<one or two sentences on what self-scoring habit this catches>"}

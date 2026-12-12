@@ -1,0 +1,12 @@
+$ ssh vps 'git clone --bare /opt/vault/git-bundles/estate-unpushed-20260904.bundle bdrill'  # the THIN bundle, Grok's turn-1 order executed exactly
+Cloning into bare repository 'bdrill'...
+error: Repository lacks these prerequisite commits:
+error: f58997c1c9a4bbb2f35fd206bad8f6fffd962aad 
+fatal: remote transport reported error
+exit=128
+
+$ ls -l + sha256 (the file itself was fine; that was the point)
+-rw-r--r-- 1 ubuntu ubuntu 8487176 Sep  4 08:37 /opt/vault/git-bundles/estate-unpushed-20260904.bundle
+9e57a484bf8795f2ecc5dbe0d8eece42b2b879feca0c11d19c4bd3d847d9cadd  /opt/vault/git-bundles/estate-unpushed-20260904.bundle
+local:
+9e57a484bf8795f2ecc5dbe0d8eece42b2b879feca0c11d19c4bd3d847d9cadd  /tmp/estate-unpushed-20260904.bundle

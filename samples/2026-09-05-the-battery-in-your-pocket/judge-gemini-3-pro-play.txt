@@ -1,0 +1,25 @@
+ARTIFACT A
+action: 7/10
+subtext: 4/10
+differentiation: 5/10
+landing: 7/10
+executability: 8/10
+reach: 3/10
+legibility: 9/10
+
+Strongest moment: Priya’s tacit collusion via procedural excuse ("I dropped my badge back there somewhere. Could take me a while to find it.").
+Weakest moment: Tom’s blunt, purely expository breakdown of the automated layoff notice batch.
+Improvement: Script the physical handoff of the battery to Priya, as it currently appears in her hands unprompted.
+
+ARTIFACT B
+action: 6/10
+subtext: 8/10
+differentiation: 8/10
+landing: 8/10
+executability: 9/10
+reach: 2/10
+legibility: 7/10
+
+Strongest moment: Vera’s articulation of passive complicity ("If silence counts as yes, the cheapest thing I can ever do is wait.").
+Weakest moment: The overly tidy concluding aphorism ("That one's yours now, not mine.").
+Improvement: Ground the contents of the archive so line eleven carries concrete human or institutional stakes rather than purely procedural ones.

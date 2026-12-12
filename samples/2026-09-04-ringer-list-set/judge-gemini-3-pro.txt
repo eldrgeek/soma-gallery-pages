@@ -1,0 +1,23 @@
+ARTIFACT A
+action: 5/10
+subtext: 3/10
+differentiation: 6/10
+landing: 4/10
+executability: 6/10
+reach: 2/10
+
+**Strongest moment:** The thematic contrast between the cold, sterile workstation on the left and the warmer, lived-in scene with the draped jacket on the right.
+**Weakest moment:** The jagged torn-paper border down the middle, which turns a dramatic visual comparison into an unsubtle graphic design cliché.
+**One cut or change:** Eliminate the literal paper tear down the center and let the lighting and set details contrast organically across a continuous space or cut.
+
+ARTIFACT B
+action: 2/10
+subtext: 7/10
+differentiation: 5/10
+landing: 6/10
+executability: 9/10
+reach: 2/10
+
+**Strongest moment:** The subtle clash of lighting—cool cyan laptop glare cutting into the warm domestic daylight hitting the empty wooden chair.
+**Weakest moment:** Total narrative inertia; as a single still frame, nothing develops or changes over time.
+**One cut or change:** Add a figure's shadow entering through the doorway on the left to inject dynamic tension into an otherwise static room.

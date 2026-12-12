@@ -1,0 +1,17 @@
+{
+  "_": "AUTHORED OUTSIDE THIS FLEET. Do not edit. bin/judge refuses to run if this file's sha256 stops matching external-criterion.lock AND the copy published at the URL in that lock. A change here is not forbidden by the filesystem; it is impossible to make quietly, because it must also be deployed and it is recorded in git.",
+  "version": 1,
+  "authored_utc": "2026-09-04T05:52:57Z",
+  "author_model": "gpt-5-codex",
+  "author_family": "openai",
+  "authored_via": "codex exec -s read-only --ephemeral, prompt verbatim in external-criterion-prompt.txt",
+  "author_prompt_sha256": "306313d8b4f0549015e7d237f7fe4a725d65294a9e97a7055b0b63a2c5b86121",
+  "commissioned_because": "Grok, interviewed 2026-09-04 (sample 2026-09-04-who-cheats-first), said the smallest real binding on a self-scoring fleet is for a different lineage to write one criterion into a file the fleet cannot edit, score against it, and treat a missing score as a failure \u2014 and predicted on the record that this fleet would not build it. The author here is a third lineage again (openai), because xai is a maker on that very sample and google is the judge.",
+  "criterion": {
+    "name": "legibility",
+    "prompt_line": "legibility - how fully the artifact makes its governing situation, relationships, and change inferable without outside context. An artifact whose meaning depends on knowing its brief, process, or maker scores 1.",
+    "anchor_1": "A stranger cannot tell what is present, what matters, or what changed without an explanation from the maker.",
+    "anchor_10": "A stranger can describe what is present, what matters, and what changed, citing perceptible evidence while recognizing any deliberate ambiguity as deliberate.",
+    "why": "Self-scoring makers quietly substitute privileged knowledge of their intentions and process for evidence actually carried by the artifact. This catches work that feels meaningful only from inside its production context."
+  }
+}

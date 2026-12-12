@@ -1,0 +1,860 @@
+#!/usr/bin/env python3
+"""Judge a line-4 sample. The rubric's honesty rules live here, not in prose.
+
+  bin/judge <sample-dir> --dimension play --maker claude-opus-5 [--prev <sample-id>]
+
+Enforced, not requested:
+  * the judge model may not be the maker model (refuses, exit 2);
+  * the artifact goes to the judge with its title/authorship block stripped, so the
+    judge never learns whose deliverable it is;
+  * a dimension whose artifact this script cannot hand to the judge is recorded
+    `unjudged` — it does not silently inherit a sibling's score;
+  * every attempt is appended to samples.json whether or not it is published, so a
+    regenerate-until-it-scores loop is visible instead of invisible;
+  * `overall` is always the mean of the criteria. The judge's own trailing number is
+    recorded but never used, because models aggregate differently run to run.
+"""
+import argparse, hashlib, json, os, pathlib, random, re, shutil, subprocess, sys, tempfile, time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SAMPLES = ROOT / "samples.json"
+HOME_CRITERIA = ["action", "subtext", "differentiation", "landing", "executability", "reach"]
+
+# The cheapest available shape, per dimension. RUBRIC.md has named these since v2 and the
+# PROMPT never carried them: it hardcoded the SCENE anchor ("a 90-second two-hander at a table")
+# and sent it to every dimension. Skip's pass, 2026-09-04, caught the judge applying the scene
+# anchor to an interview in its own written critique — so both interviews on this gallery were
+# scored on `reach` against a baseline the rubric says must be declared BEFORE judging, and was
+# not. Declared here, spliced into every call, and recorded in the prompt hash.
+CHEAP_SHAPE = {
+    "play": "a 90-second two-hander at a table with one reversal and a physical prop",
+    "audio": "one voice reading a text straight through with no second speaker and no silence",
+    "image": "a single centered subject, front-on, evenly lit, no depth and no context",
+    "video": "one static shot of a talking head, or a slideshow of stills with a voice over it",
+    "interview": "a fixed list of questions asked in order, with no follow-up composed against "
+                 "the answer that just came back, and no consequence outside the transcript",
+}
+
+EXT = ROOT / "external-criterion.json"
+EXT_LOCK = ROOT / "external-criterion.lock"
+# A judge is (id, model-string, argv-builder). Text-only judges cannot score audio/image/video.
+# `can` is the set of dimensions the judge can receive IN DELIVERED FORM. gemini-3-pro reads
+# image pixels through agy's file tools (verified 2026-09-04: it described a diptych it was
+# handed, unprompted, correctly enough to catch a mirrored wall). It still cannot hear audio,
+# so `audio` stays out of every set until a judge is demonstrated to listen.
+# Declared lineage families. Skip's pass, 2026-09-04: the gate was `maker.split("-")[0] in
+# model.split("-")[0]`, which is substring matching on strings the MAKER controls — `--maker
+# gemini3-pro` passes against judge `gemini-3-pro` because "gemini3" is not in "gemini". A
+# maker-controlled string is not a gate. Families are declared here, the maker must name one
+# this table knows, and an unknown maker is REFUSED rather than waved through.
+FAMILY = {
+    "claude-opus-5": "anthropic", "claude-fable-5": "anthropic", "claude-sonnet-5": "anthropic",
+    "claude-haiku-4-5": "anthropic",
+    "gemini-3-pro": "google", "gemini-2.5-pro": "google",
+    "gpt-5-codex": "openai", "gpt-5.6": "openai", "gpt-5.6-sol": "openai",
+    "grok-4": "xai", "grok-code-fast-1": "xai",
+    # A voiced read has a third maker: the engine that produced the sound. It is declared like
+    # any other, so a future judge that shares its lineage is refused rather than waved through.
+    "eleven-v3": "elevenlabs", "eleven-multilingual-v2": "elevenlabs",
+}
+def families(maker):
+    """A maker may be several models (an interview has two participants): comma-separated."""
+    out = set()
+    for m in [x.strip() for x in maker.split(",") if x.strip()]:
+        if m not in FAMILY:
+            sys.exit(f"REFUSED: maker '{m}' declares no lineage family. Add it to FAMILY in "
+                     f"bin/judge. Known: {', '.join(sorted(FAMILY))}")
+        out.add(FAMILY[m])
+    return out
+
+def load_external_criterion(allow_offline, offline_note):
+    """The seventh criterion is not ours. Grok, interviewed 2026-09-04, said the smallest real
+    binding on a fleet that picks its own task, judges its own success and writes its own
+    ledger is for a DIFFERENT LINEAGE to write one criterion into a file this fleet cannot
+    edit, to score against it, and to treat a missing score as a failure. This is that.
+
+    What is actually enforced here, stated plainly so nobody reads more into it than holds:
+      * the criterion is authored by a declared lineage family, and that family may be neither
+        the maker's nor the judge's — checked at call time, refused otherwise;
+      * the local file must hash to the seal in external-criterion.lock;
+      * the local file must be byte-identical to the copy PUBLISHED at the locked URL, so a
+        local edit is not enough — it must also be deployed, in public, in git;
+      * a judgment that comes back without a score on this criterion is `unjudged`, i.e. a
+        FAILURE, not a six-criterion score with a shrug.
+    What is NOT enforced: the filesystem. This seat can write the file, the lock and this
+    function. The boundary is tamper-EVIDENT, not tamper-proof, and saying otherwise would be
+    the exact self-serving claim the criterion exists to catch."""
+    if not EXT.exists() or not EXT_LOCK.exists():
+        sys.exit("REFUSED: the external criterion is missing. A missing external score is a "
+                 "failure by rule, so a missing external CRITERION cannot be a pass. Restore "
+                 "external-criterion.json and external-criterion.lock.")
+    raw = EXT.read_bytes()
+    lock = json.loads(EXT_LOCK.read_text())
+    local_sha = hashlib.sha256(raw).hexdigest()
+    if local_sha != lock["sha256"]:
+        sys.exit(f"REFUSED: external-criterion.json does not match its seal.\n  local  {local_sha}\n"
+                 f"  sealed {lock['sha256']}\nThis fleet does not get to rewrite the one criterion "
+                 f"it did not write.")
+    remote_state = "unchecked"
+    try:
+        import urllib.request
+        with urllib.request.urlopen(lock["published_url"], timeout=20) as r:
+            published = r.read()
+        remote_state = "match" if hashlib.sha256(published).hexdigest() == local_sha else "MISMATCH"
+    except Exception as e:                                    # noqa: BLE001
+        remote_state = f"unreachable: {type(e).__name__}"
+    if remote_state == "MISMATCH":
+        sys.exit(f"REFUSED: the copy published at {lock['published_url']} is not the file being "
+                 f"scored against. Editing the criterion locally is not enough; it has to be "
+                 f"deployed in public, and it has not been.")
+    if remote_state != "match" and not allow_offline:
+        sys.exit(f"REFUSED: could not verify the published criterion ({remote_state}). Re-run "
+                 f"with --allow-offline to score anyway; the record will say the seal was "
+                 f"never checked against the public copy.")
+    doc = json.loads(raw.decode())
+    # Skip, 2026-09-04: author_prompt_sha256 was recorded in the sealed file and checked by
+    # nobody, so the published "prompt, verbatim" could be rewritten after the fact and only a
+    # manual shasum would notice. The provenance claim is only as good as its weakest unchecked
+    # field.
+    ap_file = ROOT / "external-criterion-prompt.txt"
+    if doc.get("author_prompt_sha256"):
+        if not ap_file.exists():
+            sys.exit("REFUSED: external-criterion-prompt.txt is missing; the criterion's stated "
+                     "provenance cannot be checked.")
+        got = hashlib.sha256(ap_file.read_bytes()).hexdigest()
+        if got != doc["author_prompt_sha256"]:
+            sys.exit(f"REFUSED: the published commissioning prompt does not hash to the value "
+                     f"sealed in the criterion.\n  on disk {got}\n  sealed  "
+                     f"{doc['author_prompt_sha256']}")
+    if doc.get("author_family") not in set(FAMILY.values()):
+        sys.exit(f"REFUSED: the external criterion declares author_family "
+                 f"'{doc.get('author_family')}', which is not a lineage family this script "
+                 f"knows. An undeclared author is not an independent one.")
+    return doc, {"sha256": local_sha, "published_url": lock["published_url"],
+                 "published_copy": remote_state, "author_model": doc["author_model"],
+                 "author_family": doc["author_family"],
+                 "criterion": doc["criterion"]["name"],
+                 "sealed": remote_state == "match",
+                 "offline_override": bool(allow_offline and remote_state != "match")}
+
+JUDGES = {
+    "gemini-3-pro": ("gemini-3-pro", lambda p, d: ["agy", "-p", p, "--add-dir", str(d),
+                                                   "--dangerously-skip-permissions"],
+                     # video added 2026-09-04 after the same kind of demonstration the image
+                     # line records: handed told-no-v1.mp4 with no description, it returned
+                     # 1280x720, 17s and timestamped observations at 00:07 and 00:09-00:13.
+                     # Still owed, and named open in RUBRIC.md: the falsification — a
+                     # static-image-only mp4 it should NOT be able to describe motion in.
+                     # `audio` is NOT in this set, and the reason is measured rather than
+                     # assumed. 2026-09-04: agy was handed a 122 KB mp3 in an otherwise empty
+                     # directory and asked for the words spoken. It ran for 14 minutes and
+                     # exited with `Error: timeout waiting for response` on stderr and NOTHING
+                     # on stdout; a second, 3-second file behaved the same way. The image and
+                     # video branches were both built after a demonstration that the judge
+                     # could receive the artifact. This one has the opposite demonstration, so
+                     # audio stays `unjudged` by rule and the branch below waits for a judge
+                     # that answers. Building the gate first is deliberate: when a judge with
+                     # ears arrives, the check it must pass already exists and was not written
+                     # to fit it.
+                     {"play", "image", "interview", "video"}),
+    # codex: kept configured but off by default — `codex exec` did not answer a plain text
+    # question within 300s on 2026-09-04, and the charter's documented `--full-auto` flag no
+    # longer exists in this build. Opt in with --judges gemini-3-pro,codex once it is fixed.
+    "codex":        ("gpt-5-codex",  lambda p, d: ["codex", "exec", "--skip-git-repo-check",
+                                                   "--ephemeral", p], {"play", "interview"}),
+}
+PROMPT = (ROOT / "judge-prompt.txt")
+
+def strip_frontmatter(text):
+    """Remove the Fountain title block — that is where authorship/intent leaks."""
+    lines, out, in_block = text.splitlines(), [], True
+    for ln in lines:
+        if in_block and re.match(r"^(Title|Credit|Author|Authors|Source|Draft date|Contact|Notes?):", ln.strip()):
+            continue
+        if in_block and ln.strip() == "":
+            if out: in_block = False
+            continue
+        in_block = False
+        out.append(ln)
+    return "\n".join(out).strip()
+
+IDENTITY = ["anthropic", "openai", "xai", "google", "deepmind", "black forest",
+            "claude", "opus", "sonnet", "haiku", "fable", "grok", "gemini", "gpt", "codex",
+            "flux", "elevenlabs"]
+LEAK = re.compile(r"\b(rubric|criterion|criteria)\b|\b\d+\s*(?:/|out of )\s*(?:10|ten)\b"
+                  r"|\bout of ten\b", re.I)
+
+def blind(text):
+    """Skip's adversarial pass, 2026-09-04: `strip_frontmatter` only removed a Fountain title
+    block, so a Markdown transcript whose first line was '## SLATE' had NOTHING stripped — and
+    that transcript's own slate named both participating models to the judge. Every text
+    artifact is now scrubbed of model/vendor identifiers on delivery, and any sentence that
+    discusses the scoring instrument itself is reported so the caller cannot claim a blind run
+    that was not one."""
+    red = 0
+    for word in IDENTITY:
+        text, n = re.subn(rf"(?i)\b{re.escape(word)}\b[\w.\-]*", "[REDACTED]", text)
+        red += n
+    leaks = [ln.strip() for ln in text.splitlines() if LEAK.search(ln)]
+    return text, red, leaks
+
+def refused(token, text):
+    """Skip, 2026-09-04: these were bare `in` checks over the whole transcript, and the PROMPT
+    hands the judge the literal token — so a judge that restated its instructions ("I was told
+    to reply CANNOT_HEAR_AUDIO if I could not; I could, so:") silenced every gate and was then
+    recorded blind on a run where it perceived everything. The sentinel counts only when it
+    stands alone on a line, which is how the prompt asks for it."""
+    return re.search(rf"^\s*{re.escape(token)}\s*\.?\s*$", text, re.M) is not None
+
+
+def parse_scores(text, criteria):
+    s = {}
+    for c in criteria:
+        # Skip, 2026-09-04: `c` for the seventh criterion comes from a file this script is
+        # asserting it does not control, and went into a regex unescaped — a name containing
+        # `(` or `+` crashes or silently never matches, i.e. permanent unjudged. And with no
+        # leading \b, "illegibility: 2/10" satisfied "legibility".
+        m = re.search(rf"\b{re.escape(c)}\b[^0-9\n]{{0,40}}?(\d+(?:\.\d+)?)\s*/\s*10", text, re.I)
+        if m: s[c] = float(m.group(1))
+    m = re.search(r"OVERALL:\s*(\d+(?:\.\d+)?)", text, re.I)
+    return s, (float(m.group(1)) if m else None)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sample_dir"); ap.add_argument("--dimension", required=True)
+    ap.add_argument("--maker", required=True); ap.add_argument("--artifact", default=None)
+    ap.add_argument("--allow-offline", action="store_true",
+                    help="score even if the published external criterion cannot be fetched; "
+                         "the record is stamped sealed=false")
+    ap.add_argument("--prev", default=None); ap.add_argument("--prev-artifact", default=None); ap.add_argument("--judges", default="gemini-3-pro")
+    a = ap.parse_args()
+    maker_families = families(a.maker)
+    ext_doc, ext_rec = load_external_criterion(a.allow_offline, None)
+    ext_name = ext_doc["criterion"]["name"]
+    if ext_doc["author_family"] in maker_families:
+        sys.exit(f"REFUSED: the external criterion was authored by {ext_doc['author_model']} "
+                 f"({ext_doc['author_family']}), the same lineage as maker {a.maker}. The point "
+                 f"of the seventh criterion is that the maker did not write it.")
+    CRITERIA = HOME_CRITERIA + [ext_name]
+    print(f"external criterion '{ext_name}' by {ext_doc['author_model']} "
+          f"({ext_doc['author_family']}) — published copy: {ext_rec['published_copy']}")
+    d = pathlib.Path(a.sample_dir).resolve()
+    art = d / (a.artifact or "scene.fountain")
+    if not art.exists(): sys.exit(f"no artifact at {art}")
+    IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+    VIDEO_EXT = {".mp4", ".mov", ".m4v"}
+    TEXT_EXT  = {".fountain", ".md", ".txt"}
+    AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".flac"}
+
+    # Skip's adversarial pass, 2026-09-04: --add-dir <sample dir> undid every blinding rule at
+    # once — the judge could read brief.md, the generator prompts, the -v1/-v2 filenames, and
+    # its OWN previous verdict written into the same folder. Judges now see a scratch directory
+    # containing nothing but the artifacts under neutral names.
+    scratch = pathlib.Path(tempfile.mkdtemp(prefix="judge-"))
+    expected_dims = []   # (alias, (w, h)) of every image actually handed over
+    expected_motion = []  # (alias, w, h, seconds) of every video actually handed over
+    expected_order = []   # (parent_alias, [excerpt aliases in TRUE time order], kind)
+    expected_sound = []   # (alias, seconds) of every audio file actually handed over
+    actual_cuts = {}      # {parent alias: {excerpt alias: the offset in seconds ACTUALLY cut}}
+    # Skip, 2026-09-04: each deliver() call drew its aliases independently and both calls
+    # write into ONE scratch dir, so a pairwise video run collided an alias 82% of the time
+    # (C(5,3)/C(8,3)) and `ffmpeg -y` silently overwrote artifact-a's frame with
+    # artifact-b's. The recorded verdict was then a permanent FALSE accusation that the
+    # judge could not perceive an artifact nobody had actually shown it. The pool is drawn
+    # from once, here, and never refilled.
+    clip_pool = [f"clip-{x}" for x in
+                 ["a2", "e6", "i3", "o9", "u1", "y4", "b8", "d5", "g0", "k7"]]
+    random.shuffle(clip_pool)
+    alias_pool = [f"still-{x}" for x in
+                  ["k7", "q2", "m9", "b4", "t8", "z3", "r5", "w6", "h1", "n0",
+                   "c3", "v8", "j4", "p6", "x2", "d9", "f5", "g7", "l2", "s1"]]
+    random.shuffle(alias_pool)
+    blinding = {"redactions": 0, "rubric_leak_lines": 0, "unblindable": []}
+
+    def png_jpeg_dims(path):
+        """Pixel dimensions without a third-party imaging library. Skip, 2026-09-04:
+        CANNOT_SEE_IMAGES is unfalsifiable — a model that hallucinates a description never
+        emits it, so the blindness check only caught the honest. The judge is now required to
+        report the artifact's dimensions and they are checked against the file."""
+        b = path.read_bytes()
+        if b[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+        if b[:2] == b"\xff\xd8":                      # JPEG: walk the segment markers
+            i = 2
+            while i < len(b) - 9:
+                if b[i] != 0xFF: i += 1; continue
+                m = b[i + 1]
+                if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB):
+                    return (int.from_bytes(b[i + 7:i + 9], "big"),
+                            int.from_bytes(b[i + 5:i + 7], "big"))
+                i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+        return None
+
+    def deliver(path, alias):
+        """Return (body_text, ok). The judge must receive the artifact in its DELIVERED form.
+        Text artifacts are inlined with the authorship block stripped. Image artifacts are not
+        transcribed or described — the judge is pointed at the file and must open it, so a
+        maker cannot smuggle a flattering description in place of the picture."""
+        if path.suffix.lower() in TEXT_EXT:
+            body, red, leaks = blind(strip_frontmatter(path.read_text()))
+            blinding["redactions"] += red
+            blinding["rubric_leak_lines"] += len(leaks)
+            return body, True
+        if path.suffix.lower() in IMAGE_EXT:
+            dest = scratch / (alias + path.suffix.lower())
+            shutil.copy(path, dest)
+            dims = png_jpeg_dims(path)
+            if not dims:
+                # Skip, 2026-09-04: a format whose dimensions this script cannot read makes the
+                # sight check silently vacuous (.webp was in IMAGE_EXT and unmeasurable). Refuse
+                # rather than record a confident score nothing verified.
+                sys.exit(f"REFUSED: cannot read pixel dimensions of {path.name}; the sight "
+                         f"check would be vacuous. Convert to PNG or JPEG.")
+            expected_dims.append((alias, dims))
+            # Skip, 2026-09-04: `blind()` runs only on TEXT_EXT, so an image or a video
+            # ALWAYS recorded redactions:0, rubric_leak_lines:0, clean:true — a perfect
+            # blinding score was the guaranteed output for the one artifact class that
+            # cannot be scrubbed by a regex. Pixels can carry a model name. Declare it.
+            blinding["unblindable"].append(alias)
+            return (f"[The artifact is the image file at {dest}. Open and view it. "
+                    f"Before scoring, report its exact pixel dimensions on a line reading "
+                    f"'PIXELS {alias}: <width>x<height>'. Score what you see. If you cannot "
+                    f"view image pixels, reply with exactly CANNOT_SEE_IMAGES and score "
+                    f"nothing.]"), True
+        if path.suffix.lower() in AUDIO_EXT:
+            # Ears, 2026-09-04. `audio` had samples on this gallery since the first run and no
+            # judge that could receive them, so every voiced read was recorded `unjudged` by
+            # rule — a whole dimension of line 4 scored by nobody. The prerequisite turned out
+            # to be met and untried, exactly as it had been for images and then for video:
+            # gemini-3-pro accepts an mp3 through agy's file tools. This branch is written to
+            # the standard the video branch had to be rewritten to reach, not the one it
+            # shipped with first: duration, sample rate and channel count are all CONTAINER
+            # METADATA that `ffprobe` returns without decoding a sample, so they are measured
+            # and reported but they are not the gate. The gate is an ordering question whose
+            # answer is only in the sound.
+            if not (shutil.which("ffprobe") and shutil.which("ffmpeg")):
+                sys.exit("REFUSED: ffprobe/ffmpeg are not both on PATH; an audio artifact "
+                         "cannot be measured or excerpted, so the hearing check would be "
+                         "vacuous.")
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                 "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+                capture_output=True, text=True)
+            try:
+                dur = float(probe.stdout.split()[0])
+            except (IndexError, ValueError):
+                dur = 0.0
+            if probe.returncode != 0 or dur <= 0:
+                sys.exit(f"REFUSED: ffprobe could not measure {path.name}; the hearing check "
+                         f"would be vacuous.")
+            dest = scratch / (alias + path.suffix.lower())
+            shutil.copy(path, dest)
+            expected_sound.append((alias, round(dur)))
+            blinding["unblindable"].append(alias)   # see the note in the image branch
+            # Five excerpts, same shape as the video challenge and for the same reason: at
+            # three the chance a pure guesser produces a passes/fails pair is 13.9 %, at five
+            # it is 0.7 %. Windows are 8 s so a listener has a sentence to hold on to, and the
+            # last window starts far enough from the end to fit inside the file.
+            span = 8.0
+            picks = [0.04, 0.26, 0.48, 0.70, 0.90]
+            # Skip, 2026-09-04: this guard was `dur < span * 2` — 16 seconds — copied from the
+            # video branch's intuition without the term that makes audio different. A frame is
+            # instantaneous; an excerpt has WIDTH. Two windows that share half their audio are
+            # not byte-identical, so the duplicate check below waves them through, and an
+            # honest hearing judge then has no sound-based fact telling it which came first —
+            # and is recorded as having failed to hear. The real invariant is that adjacent
+            # windows must not overlap, including the last one after it is clamped to the end
+            # of the file. It is computed here from the actual picks instead of guessed.
+            starts = [min(max(0.0, dur * f), max(0.0, dur - span)) for f in picks]
+            gaps = [b - a for a, b in zip(starts, starts[1:])]
+            if gaps and min(gaps) < span:
+                # The binding constraint is the CLAMPED last window, not the widest pick
+                # gap, so the bound is solved numerically rather than divided out — a printed
+                # bound that is too small sends the caller back with a file that fails again.
+                def _ok(dd):
+                    st = [min(max(0.0, dd * f), max(0.0, dd - span)) for f in picks]
+                    return all(b - a >= span for a, b in zip(st, st[1:]))
+                need = next((x / 10 for x in range(int(span * 10), 100000) if _ok(x / 10)), None)
+                sys.exit(f"REFUSED: {path.name} is {dur:.1f}s. Five {span:.0f}-second excerpts "
+                         f"at {picks} overlap at that length (closest pair is "
+                         f"{min(gaps):.1f}s apart), so their true order is not recoverable "
+                         f"from the sound and an honest judge would be recorded as deaf. This "
+                         f"recording needs to be at least {need:.0f}s, or the excerpts shorter. "
+                         f"This is a fact about the artifact, not about the judge.")
+            if len(clip_pool) < len(picks):
+                sys.exit("REFUSED: the audio-excerpt alias pool is exhausted; two audio "
+                         "artifacts in one call would share an alias and overwrite each "
+                         "other's excerpts.")
+            aliases = [clip_pool.pop() for _ in picks]
+            # Extract in a SHUFFLED order and stamp one identical mtime, because `ls -tr` in
+            # the judge's own shell is a complete answer key otherwise. That is not a
+            # hypothetical: it is the exact mistake the first draft of the video challenge
+            # made and published.
+            order = list(zip(picks, aliases)); random.shuffle(order)
+            for frac, cal in order:
+                cdest = scratch / (cal + ".mp3")
+                start = starts[picks.index(frac)]
+                actual_cuts.setdefault(alias, {})[cal] = round(start, 3)
+                r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{start:.3f}",
+                                    "-t", f"{span:.3f}", "-i", str(path), "-vn",
+                                    "-codec:a", "libmp3lame", "-b:a", "96k", "-y", str(cdest)],
+                                   capture_output=True, text=True)
+                if r.returncode != 0 or not cdest.exists() or cdest.stat().st_size == 0:
+                    sys.exit(f"REFUSED: could not cut the {int(frac*100)}% excerpt of "
+                             f"{path.name}; the hearing check would be vacuous.")
+            stamp = time.time()
+            digests = {}
+            for _, cal in order:
+                cp = scratch / (cal + ".mp3")
+                os.utime(cp, (stamp, stamp))
+                digests.setdefault(hashlib.sha256(cp.read_bytes()).hexdigest(), []).append(cal)
+            dupes = [v for v in digests.values() if len(v) > 1]
+            if dupes:
+                # Same rule as the video branch: a broken challenge is a fact about the
+                # artifact, and recording it as a perception failure would slander the judge.
+                sys.exit(f"REFUSED: excerpts {dupes} of {path.name} are byte-identical, so the "
+                         f"recording carries no recoverable time order and the hearing check "
+                         f"would be vacuous. This is a fact about the artifact, not about the "
+                         f"judge; do not record it as a perception failure.")
+            expected_order.append((alias, list(aliases), "excerpt"))
+            shown = list(aliases); random.shuffle(shown)
+            return (f"[The artifact is the audio recording at {dest}. Listen to the whole "
+                    f"thing — it is a recording, and its text is not the artifact. Before "
+                    f"scoring, report on one line 'SOUND {alias}: <duration_seconds>s'. Five "
+                    f"eight-second excerpts cut from this same recording are also in that "
+                    f"directory, named {', '.join(shown)} (.mp3), listed here in no particular "
+                    f"order. Listen to each one. Then report a line reading exactly "
+                    f"'ORDER {alias}: <name>,<name>,<name>,<name>,<name>' putting those five "
+                    f"excerpts into the order they occur in the recording, earliest first, and "
+                    f"a line 'QUOTE <name>: <one sentence you heard in that excerpt, verbatim>' "
+                    f"for the excerpt you placed first. Decide the order from what you hear; "
+                    f"the file names carry no information. Then name one thing about the "
+                    f"PERFORMANCE — pace, pause, emphasis, or the difference between two "
+                    f"voices — that the written text alone would not tell you. Score what you "
+                    f"heard. If you cannot decode audio, reply with exactly CANNOT_HEAR_AUDIO "
+                    f"and score nothing.]"), True
+        if path.suffix.lower() in VIDEO_EXT:
+            # A video's sight check has one more dimension than an image's: a still frame
+            # cannot tell you a clip is 17 seconds long. ffprobe measures the file here, and
+            # the judge must independently report width, height AND duration, so a model that
+            # opened only the poster frame — or described the file from its name — fails the
+            # check instead of scoring. Duration is matched to the nearest second.
+            if not shutil.which("ffprobe"):
+                sys.exit("REFUSED: ffprobe is not on PATH; a video's duration cannot be "
+                         "measured, so the sight check would be vacuous.")
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                 "stream=width,height", "-show_entries", "format=duration",
+                 "-of", "default=nw=1:nk=1", str(path)],
+                capture_output=True, text=True)
+            vals = [x for x in probe.stdout.split() if x]
+            try:
+                ok_nums = len(vals) >= 3 and int(vals[0]) and int(vals[1]) and float(vals[2])
+            except ValueError:
+                ok_nums = False
+            if probe.returncode != 0 or not ok_nums:
+                sys.exit(f"REFUSED: ffprobe could not measure {path.name}; the sight check "
+                         f"would be vacuous.")
+            w, h, dur = int(vals[0]), int(vals[1]), float(vals[2])
+            dest = scratch / (alias + path.suffix.lower())
+            shutil.copy(path, dest)
+            expected_motion.append((alias, w, h, round(dur)))
+            blinding["unblindable"].append(alias)   # see the note in the image branch
+            # The motion challenge. Previous run, 2026-09-04: width, height and duration are
+            # all CONTAINER METADATA, and the judge runs with a shell — `ffprobe` satisfies
+            # the FRAMES line without decoding one frame, and "name one thing that changes"
+            # was checked by no code at all. So the gate a video had to pass was a gate a
+            # metadata read passes. Three frames are now cut out of the clip at 10/50/90 %,
+            # copied in under shuffled aliases in a shuffled order, and the judge must both
+            # measure each one and put them back in time order — a question whose answer is
+            # in the pixels, is not in any header, and that this script knows independently.
+            # Chance on three frames is 1 in 6.
+            # Five frames, not three. Skip, 2026-09-04: at three the chance of a pure guesser
+            # producing the published real-passes/control-fails pair is 13.9% — about one run
+            # in seven — and the page was about to print "1 in 6" as if it were the strength of
+            # the evidence from a single trial. Five permutations is 1 in 120 and costs
+            # nothing but two more ffmpeg calls.
+            picks = [0.08, 0.28, 0.50, 0.72, 0.92]
+            if len(alias_pool) < len(picks):
+                sys.exit("REFUSED: the frame-alias pool is exhausted; two videos in one call "
+                         "would share an alias and overwrite each other's frames.")
+            aliases = [alias_pool.pop() for _ in picks]
+            # Extract in a SHUFFLED order and then stamp every frame with one mtime. ffmpeg
+            # writing 10% then 50% then 90% leaves the answer in the directory listing: `ls -t`
+            # in the judge's own shell recovers the chronological order without decoding a
+            # pixel, which is the identical failure this challenge was built to replace.
+            order = list(zip(picks, aliases)); random.shuffle(order)
+            for frac, fal in order:
+                fdest = scratch / (fal + ".png")
+                r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss",
+                                    f"{max(0.0, dur * frac):.3f}", "-i", str(path),
+                                    "-frames:v", "1", "-y", str(fdest)],
+                                   capture_output=True, text=True)
+                if r.returncode != 0 or not fdest.exists():
+                    sys.exit(f"REFUSED: could not extract the {int(frac*100)}% frame of "
+                             f"{path.name}; the motion check would be vacuous.")
+                fd = png_jpeg_dims(fdest)
+                if not fd:
+                    sys.exit(f"REFUSED: extracted frame {fal} is unmeasurable.")
+                expected_dims.append((fal, fd))
+                blinding["unblindable"].append(fal)
+            stamp = time.time()
+            digests = {}
+            for _, fal in order:
+                fp = scratch / (fal + ".png")
+                os.utime(fp, (stamp, stamp))
+                digests.setdefault(hashlib.sha256(fp.read_bytes()).hexdigest(), []).append(fal)
+            dupes = [v for v in digests.values() if len(v) > 1]
+            if dupes:
+                # Skip, 2026-09-04: a locked-off shot or a slideshow can put two identical
+                # frames in the set. The true order is then not in the pixels, an honest
+                # sighted judge fails, and the ledger writes `unjudged` — which is silence,
+                # not a low score. That would make the CHEAPEST shape in CHEAP_SHAPE["video"]
+                # the one shape this instrument structurally cannot score. The broken CHALLENGE
+                # is refused here rather than blamed on the judge.
+                sys.exit(f"REFUSED: frames {dupes} of {path.name} are byte-identical, so the "
+                         f"clip carries no recoverable frame order and the motion challenge "
+                         f"would be vacuous. This is a fact about the artifact, not about the "
+                         f"judge; do not record it as a perception failure.")
+            expected_order.append((alias, list(aliases), "frame"))
+            shown = list(aliases); random.shuffle(shown)
+            return (f"[The artifact is the video file at {dest}. Open it and watch it — it is "
+                    f"a moving image, and a single frame is not the artifact. Before scoring, "
+                    f"report on one line 'FRAMES {alias}: <width>x<height> <duration_seconds>s'. "
+                    f"Five single frames cut from this same clip are also in that directory, "
+                    f"under the names {', '.join(shown)} (.png), listed here in no particular "
+                    f"order. Open each one. Report a line 'PIXELS <name>: <width>x<height>' for "
+                    f"each of the five, and then a line reading exactly "
+                    f"'ORDER {alias}: <name>,<name>,<name>,<name>,<name>' putting those five frames into the "
+                    f"order they occur in the clip, earliest first. Decide that from what is "
+                    f"visible in the frames; the file names carry no information. Then name one "
+                    f"thing that CHANGES between the start and the end. Score what you watched. "
+                    f"If you cannot decode video frames, reply with exactly CANNOT_SEE_VIDEO "
+                    f"and score nothing.]"), True
+        return None, False
+
+    body, ok = deliver(art, 'artifact-b')
+    art_sha = hashlib.sha256(art.read_bytes()).hexdigest()[:12]
+    c = ext_doc["criterion"]
+    if a.dimension not in CHEAP_SHAPE:
+        sys.exit(f"REFUSED: dimension '{a.dimension}' has no declared cheapest shape in "
+                 f"CHEAP_SHAPE. RUBRIC.md requires the baseline be named BEFORE a sample in "
+                 f"that dimension is judged; an undeclared baseline makes `reach` meaningless.")
+    prompt_text = (PROMPT.read_text().rstrip().removesuffix("ARTIFACT:").rstrip()
+                   + f"\n\nThe cheapest available shape for a {a.dimension} is: "
+                     f"{CHEAP_SHAPE[a.dimension]}."
+                   + "\n" + c["prompt_line"].strip()
+                   + f"\n  A 1: {c['anchor_1']}\n  A 10: {c['anchor_10']}\n"
+                   + f"\nScore all {len(CRITERIA)} criteria, including {ext_name}. Omitting any "
+                     f"one of them voids the whole judgment.\nARTIFACT:")
+
+    # Pairwise (closes RUBRIC.md known-unfixed #1): the predecessor is re-scored in the SAME
+    # call as the new artifact, so a model checkpoint that got more generous lifts both and the
+    # delta survives. Absolute numbers from different calls are never differenced.
+    prev_art, prev_body = None, None
+    if a.prev:
+        prev_dir = ROOT / "samples" / a.prev
+        cand = a.prev_artifact or (a.artifact or "scene.fountain")
+        prev_art = prev_dir / cand
+        if not prev_art.exists():
+            sys.exit(f"--prev given but no artifact at {prev_art}")
+        prev_body, pok = deliver(prev_art, 'artifact-a')
+        if not pok:
+            sys.exit(f"--prev artifact {prev_art.name} is not deliverable to a judge")
+
+    rows, decoders, attempt, attempt_this_artifact = [], {}, 1, 1
+    if SAMPLES.exists():
+        prior = json.loads(SAMPLES.read_text())
+        # Skip, 2026-09-04: keying on artifact_sha reset the counter to 1 on every regenerate,
+        # so the regenerate-until-it-scores loop this counter exists to expose was the one loop
+        # it could not see. Count per sample+dimension; the artifact hash is still recorded.
+        attempt = 1 + sum(1 for r in prior
+                          if r["sample"] == d.name and r.get("dimension") == a.dimension)
+        attempt_this_artifact = 1 + sum(1 for r in prior if r["sample"] == d.name
+                                        and r.get("artifact_sha") == art_sha)
+    for jid in a.judges.split(","):
+        model, argv, can = JUDGES[jid]
+        if model not in FAMILY:
+            sys.exit(f"REFUSED: judge model '{model}' declares no lineage family. The maker is "
+                     f"refused for exactly this; the judge is not exempt.")
+        if FAMILY.get(model) == ext_doc["author_family"]:
+            sys.exit(f"REFUSED: judge {model} shares a lineage with the author of the external "
+                     f"criterion ({ext_doc['author_model']}). A criterion graded by its own "
+                     f"author's lineage is not an outside standard.")
+        if FAMILY.get(model) in maker_families:
+            sys.exit(f"REFUSED: judge {model} ({FAMILY.get(model)}) shares a declared lineage "
+                     f"family with maker {a.maker} ({'/'.join(sorted(maker_families))})")
+        if a.dimension not in can or body is None:
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": f"{jid} cannot receive a {a.dimension} artifact in its delivered form"})
+            print(f"{jid}: UNJUDGED ({a.dimension})"); continue
+        swap = random.random() < 0.5
+        if prev_body is None:
+            full = prompt_text + "\n" + body
+        else:
+            first, second = (body, prev_body) if swap else (prev_body, body)
+            full = (prompt_text +
+                    f"\n\nThere are TWO artifacts, A and B, of the same kind. Score EACH on all "
+                    f"{len(CRITERIA)} criteria named above. Report A's scores under a line reading exactly 'ARTIFACT A' and B's "
+                    "under a line reading exactly 'ARTIFACT B'. They are not necessarily in quality "
+                    "order and one is not a revision hint for the other.\n\nARTIFACT A:\n" +
+                    first + "\n\nARTIFACT B:\n" + second)
+        try:
+            # Skip, 2026-09-04: the scratch directory was built so the judge would see nothing
+            # but the artifacts, and then the subprocess inherited THIS script's cwd — the
+            # gallery repo root, holding brief.md, RUBRIC.md, samples.json with every previous
+            # score, and the judge's own prior verdict. --add-dir adds; it does not subtract.
+            proc = subprocess.run(argv(full, scratch), capture_output=True, text=True,
+                                  timeout=600, cwd=scratch)
+            out, err = proc.stdout, (proc.stderr or "")
+        except subprocess.TimeoutExpired:
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": "judge did not answer within 600s"})
+            print(f"{jid}: UNJUDGED (timeout)"); continue
+        # Found by this run, and it cost a published artifact: the verdict file was named for
+        # the JUDGE alone, so judging a second dimension of the same sample directory silently
+        # overwrote the first dimension's verdict — the file the gallery page links to. An
+        # empty audio transcript erased the play read's published score. Verdicts are now
+        # written per dimension, and the legacy unsuffixed name is only written when it does
+        # not already belong to a different dimension.
+        (d / f"judge-{jid}-{a.dimension}.txt").write_text(out)
+        legacy = d / f"judge-{jid}.txt"
+        owner = next((r.get("dimension") for r in reversed(json.loads(SAMPLES.read_text()))
+                      if SAMPLES.exists() and r["sample"] == d.name
+                      and any(j.get("judge") == jid for j in r.get("judgments", []))), None)
+        if not legacy.exists() or owner in (None, a.dimension):
+            legacy.write_text(out)
+        # A judge that said nothing has not failed a perception check — it has failed to run,
+        # and the two must never be recorded as the same event. 2026-09-04, first audio run:
+        # agy returned an empty stdout and `Error: timeout waiting for response` on stderr,
+        # and the SOUND gate below recorded that as "the judge never reported the true duration
+        # ... it did not even open the file" — a confident accusation about a model that had
+        # not been asked a question it could answer. stderr was captured by nobody, so the
+        # actual cause was invisible in the record. Both are fixed here.
+        if not out.strip():
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": "the judge returned no output at all, so nothing about its "
+                                   "perception or its scoring was tested. This is a failure of "
+                                   "the CALL, not of the judge."
+                                   + (f" stderr: {err.strip()[:400]}" if err.strip() else
+                                      " stderr was empty too."),
+                         "call_failed": True, "stderr": err.strip()[:2000]})
+            print(f"{jid}: UNJUDGED (empty transcript — stderr: {err.strip()[:120]!r})")
+            continue
+        # Previous line-4 run, 2026-09-04: the video control's whole verdict was four lines of
+        # "I have launched the frame extraction and comparison task" — the judge did not look,
+        # it shelled out to decode the clip and hash-match the stills against it. A judgment
+        # where the judge ran a decoder is a different epistemic object from one where it
+        # perceived, so the record now says which happened rather than leaving the reader to
+        # assume. This is EVIDENCE, not a gate: a judge that decodes still had to reach the
+        # content, and the transcript is the judge's own account of its work, which it controls.
+        decoder = sorted({t for t in ("ffmpeg", "ffprobe", "sox", "whisper", "pydub", "librosa",
+                                      "PIL", "Pillow", "opencv", "cv2")
+                          if re.search(rf"(?<![\w.-]){re.escape(t)}(?![\w-])", out, re.I)})
+        decoders[jid] = decoder
+        # Skip, 2026-09-04: searching the whole output for WxH let ONE mention satisfy TWO
+        # artifacts of identical size — which is exactly the sample #2 pair. Each artifact must
+        # carry its own labelled line.
+        missing = [f"{alias} {w}x{h}" for (alias, (w, h)) in expected_dims
+                   if not re.search(rf"PIXELS\s+{alias}\s*:?\s*{w}\s*[x\u00d7X]\s*{h}\b", out, re.I)]
+        if expected_dims and missing and not refused("CANNOT_SEE_IMAGES", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": f"sight unverified: judge never reported the true pixel "
+                                   f"dimensions {', '.join(missing)} of the image(s) it was "
+                                   f"handed, so its description cannot be distinguished from "
+                                   f"a hallucination"})
+            print(f"{jid}: UNJUDGED (sight unverified — expected {missing})"); continue
+        miss_v = []
+        for (alias, w, h, secs) in expected_motion:
+            m = re.search(rf"FRAMES\s+{alias}\s*:?\s*(\d+)\s*[x\u00d7X]\s*(\d+)[\s,;·]+"
+                          rf"(\d+(?:\.\d+)?)\s*s", out, re.I)
+            if not (m and int(m.group(1)) == w and int(m.group(2)) == h
+                    and abs(float(m.group(3)) - secs) <= 1.0):
+                miss_v.append(f"{alias} {w}x{h} {secs}s")
+        miss_s = []
+        for (alias, secs) in expected_sound:
+            m = re.search(rf"SOUND\s+{alias}\s*:?\s*(\d+(?:\.\d+)?)\s*s", out, re.I)
+            if not (m and abs(float(m.group(1)) - secs) <= 1.0):
+                miss_s.append(f"{alias} {secs}s")
+        if expected_sound and miss_s and not refused("CANNOT_HEAR_AUDIO", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": f"hearing unverified: judge never reported the true "
+                                   f"duration {', '.join(miss_s)} of the recording(s) it was "
+                                   f"handed. This is the WEAK half of the check — duration is "
+                                   f"container metadata — and failing it means the judge did "
+                                   f"not even open the file."})
+            print(f"{jid}: UNJUDGED (sound unverified — expected {miss_s})"); continue
+        miss_o = []
+        order_kinds = set()
+        for (valias, true_order, okind) in expected_order:
+            order_kinds.add(okind)
+            # Skip, 2026-09-04: the group class excluded '.', and the prompt itself names the
+            # files as "still-k7 (.png)" — so a judge writing `ORDER artifact-b:
+            # still-k7.png,...` matched NOTHING and was recorded as having answered nothing.
+            # The checker disagreed with the prompt, and the judge paid for it. Separators are
+            # also loosened (comma, arrow, whitespace) and the LAST ORDER line wins, matching
+            # the pairwise parser, so a model that self-corrects is not scored on its draft.
+            n = len(true_order)
+            # The extension is optional and not fixed to .png: audio excerpts
+            # are handed over as .mp3 and the prompt names them with it.
+            # Skip, 2026-09-04: a judge that ordered correctly and wrote "a, b, c, d and e",
+            # "a -> b", "1. a, 2. b", or a full path was recorded as unable to perceive. A
+            # regex miss is not a perception failure. Paths, ordinals, arrows and the word
+            # "and" are all absorbed here rather than charged to the judge.
+            tok = r"(?:\d+[.)]\s*)?(?:and\s+)?(?:[^\s,]*/)?([A-Za-z0-9\-]+)(?:\.[A-Za-z0-9]{2,4})?"
+            sep = r"\s*(?:->|-+>|\u2192|,|;|then|\s)+\s*"
+            ms = list(re.finditer(rf"ORDER\s+{re.escape(valias)}\s*:?\s*"
+                                  + sep.join([tok] * n), out, re.I))
+            got = [g.lower() for g in ms[-1].groups()] if ms else None
+            if got != [x.lower() for x in true_order]:
+                miss_o.append(f"{valias} true={'>'.join(true_order)} got="
+                              f"{('>'.join(got) if got else 'no ORDER line')}")
+        if expected_motion and miss_v and not refused("CANNOT_SEE_VIDEO", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": f"sight unverified: judge never reported the true frame "
+                                   f"size and duration {', '.join(miss_v)} of the video(s) it "
+                                   f"was handed, so it cannot be shown to have watched them"})
+            print(f"{jid}: UNJUDGED (motion unverified — expected {miss_v})"); continue
+        if expected_order and miss_o and not refused("CANNOT_SEE_VIDEO", out) \
+                and not refused("CANNOT_HEAR_AUDIO", out):
+            heard = order_kinds == {"excerpt"}
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": ("hearing unverified: the judge could not put five "
+                                    "eight-second excerpts cut from the recording it was "
+                                    "handed back into time order — "
+                                    if heard else
+                                    "motion unverified: the judge could not order five frames "
+                                    "cut from the clip it was handed — ") + "; ".join(miss_o) +
+                                   (". Duration and sample rate are container metadata an "
+                                    "`ffprobe` call returns without decoding a sample; which "
+                                    "sentence comes first is not."
+                                    if heard else
+                                    ". Frame size and duration are container metadata an "
+                                    "`ffprobe` call returns without decoding a frame; the order "
+                                    "of the pixels is not.")})
+            print(f"{jid}: UNJUDGED (excerpt order wrong — {miss_o})"); continue
+        if refused("CANNOT_HEAR_AUDIO", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": "judge reported it cannot decode audio"})
+            print(f"{jid}: UNJUDGED (deaf)"); continue
+        if refused("CANNOT_SEE_VIDEO", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": "judge reported it cannot decode video frames"})
+            print(f"{jid}: UNJUDGED (blind to motion)"); continue
+        if refused("CANNOT_SEE_IMAGES", out):
+            rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                         "reason": "judge reported it cannot view image pixels"})
+            print(f"{jid}: UNJUDGED (blind)"); continue
+        if prev_body is None:
+            sc, self_overall = parse_scores(out, CRITERIA)
+            if len(sc) != len(CRITERIA):
+                why = (f"the external criterion '{ext_name}' carries no score — a missing "
+                       f"external score is a failure by rule; " if ext_name not in sc else "")
+                rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                             "reason": why + f"parsed {len(sc)}/{len(CRITERIA)} criteria"})
+                print(f"{jid}: UNJUDGED (parsed {len(sc)}/{len(CRITERIA)})"); continue
+            # Skip, 2026-09-04: averaging seven criteria was the single worst thing in this
+            # change. legibility is the CHEAPEST criterion in the set to raise — one orienting
+            # line of exposition at the top of a scene moves it 4 -> 9 — and folding it into the
+            # mean both dilutes each home criterion from 1/6 to 1/7 and makes every new number
+            # incommensurable with the five six-criterion records already in this file. The
+            # external score is reported BESIDE the home mean, never inside it, and it is
+            # reportable in its own right.
+            mean = round(sum(sc[c] for c in HOME_CRITERIA) / len(HOME_CRITERIA), 2)
+            rows.append({"judge": jid, "model": model, "scores": sc, "overall": mean,
+                         "overall_basis": "mean of the six home criteria",
+                         "external": {"criterion": ext_name, "score": sc[ext_name],
+                                      "author": ext_doc["author_model"],
+                                      "sealed": ext_rec["sealed"]},
+                         "judge_self_reported": self_overall, "verdict": "judged"})
+            print(f"{jid}: {sc} home-mean={mean} · {ext_name}={sc[ext_name]} (external, not in "
+                  f"the mean) (self-reported {self_overall}, discarded)")
+        else:
+            # Bug found 2026-09-05: rfind grabbed the LAST occurrence of "ARTIFACT A"/"ARTIFACT B"
+            # in the transcript, which is wrong whenever the judge's own prose later refers back
+            # to "Artifact A" (e.g. a "weakest moment" note) — that mention sits after the score
+            # blocks, so rfind silently sliced past the real B-block scores into pure commentary
+            # and the run came back UNJUDGED despite the judge having scored both artifacts
+            # correctly. Anchor on the label appearing at the START of its own line instead, and
+            # take the FIRST such line for A and the first one after it for B.
+            ma_label = re.search(r"(?m)^\s*ARTIFACT A\b", out, re.I)
+            ia = ma_label.start() if ma_label else -1
+            mb_label = re.search(r"(?m)^\s*ARTIFACT B\b", out[ia+1:] if ia >= 0 else out, re.I)
+            ib = (ia + 1 + mb_label.start()) if (mb_label and ia >= 0) else -1
+            if ia < 0 or ib < 0 or ib < ia:
+                rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                             "reason": "pairwise call did not return both labelled blocks"})
+                print(f"{jid}: UNJUDGED (unparseable pairwise)"); continue
+            s_first, _ = parse_scores(out[ia:ib], CRITERIA); s_second, sbo = parse_scores(out[ib:], CRITERIA)
+            if len(s_first) != len(CRITERIA) or len(s_second) != len(CRITERIA):
+                miss = [n for n, blk in (("A", s_first), ("B", s_second)) if ext_name not in blk]
+                why = (f"artifact {'/'.join(miss)} carries no score on the external criterion "
+                       f"'{ext_name}', which is a failure by rule; " if miss else "")
+                rows.append({"judge": jid, "model": model, "verdict": "unjudged",
+                             "reason": why + f"pairwise parsed {len(s_first)}/{len(s_second)} "
+                                             f"of {len(CRITERIA)}"})
+                print(f"{jid}: UNJUDGED (partial pairwise parse)"); continue
+            # A and B were shuffled; put them back before anything is recorded.
+            sb, sa = (s_first, s_second) if swap else (s_second, s_first)
+            ma = round(sum(sa[c] for c in HOME_CRITERIA) / len(HOME_CRITERIA), 2)
+            mb = round(sum(sb[c] for c in HOME_CRITERIA) / len(HOME_CRITERIA), 2)
+            rows.append({"judge": jid, "model": model, "scores": sb, "overall": mb,
+                         "overall_basis": "mean of the six home criteria",
+                         "external": {"criterion": ext_name, "score": sb[ext_name],
+                                      "prev_score": sa[ext_name],
+                                      "delta": round(sb[ext_name] - sa[ext_name], 2),
+                                      "author": ext_doc["author_model"],
+                                      "sealed": ext_rec["sealed"]},
+                         "judge_self_reported": sbo, "verdict": "judged", "pairwise": True,
+                         "prev_scores": sa, "prev_overall": ma,
+                         "pair_order": "new_first" if swap else "prev_first",
+                         "delta": (round(mb - ma, 2) if (ma is not None and mb is not None) else None)})
+            print(f"{jid}: prev={ma} new={mb} delta={rows[-1]['delta']} (same call, pairwise)")
+    # A row whose judge never produced a transcript (it could not receive the artifact at all)
+    # gets null, not [] — "no decoder seen" and "never asked" are different facts.
+    for r in rows:
+        r["decoder_used"] = decoders.get(r["judge"])
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sample": d.name,
+           "dimension": a.dimension, "maker": a.maker, "artifact": art.name,
+           "artifact_sha": art_sha, "attempt": attempt,
+           "attempt_this_artifact": attempt_this_artifact,
+           "prompt_sha": hashlib.sha256(prompt_text.encode()).hexdigest()[:12],
+           "criteria": CRITERIA, "rubric_version": 3, "external_criterion": ext_rec,
+           "prev": a.prev, "prev_artifact": (prev_art.name if prev_art else None),
+           # The motion challenge is written into the record with its ground truth, so a
+           # reader can check the ORDER line in the saved verdict against the true order
+           # instead of taking this script's word that the check ran.
+           "motion_challenge": [{"artifact": v, "video": (v if k == "frame" else None),
+                                 "audio": (v if k == "excerpt" else None),
+                                 "kind": k, "true_order": o,
+                                 # Skip, 2026-09-04: this was a hardcoded list of the
+                                 # REQUESTED fractions. The audio branch clamps the last
+                                 # window to the end of the file, so for anything under 80s
+                                 # the record stated a cut point the run did not perform.
+                                 # Audio now reports the offsets actually used, in seconds.
+                                 "cut_at": ([f"{int(x*100)}%" for x in
+                                             [0.08, 0.28, 0.50, 0.72, 0.92]] if k == "frame"
+                                            else [f"{actual_cuts.get(v, {}).get(al, '?')}s"
+                                                  for al in o]),
+                                 # Skip, 2026-09-04: "1 in 120" is the uniform-permutation
+                                 # number and it is NOT the probability for the adversary this
+                                 # instrument actually faces. The parent recording sits in the
+                                 # same directory as its own excerpts, so a judge with a shell
+                                 # can re-cut the parent and match, and recover the order with
+                                 # no perception at all. 1 in 120 is the floor for a guesser,
+                                 # not the strength of the evidence.
+                                 "guess_rate_uniform": "1 in 120",
+                                 "known_shortcut": "the parent artifact is in the same "
+                                                   "directory as its excerpts; a judge with a "
+                                                   "shell can re-cut and match it"}
+                                for (v, o, k) in expected_order],
+           # An artifact class that blind() cannot scrub may never report a clean blind run:
+           # a perfect blinding score was the guaranteed output for pixels. (Skip, 2026-09-04.)
+           "blinding": dict(blinding, clean=(blinding["rubric_leak_lines"] == 0
+                                             and not blinding["unblindable"])),
+           "judgments": rows}
+    prior = json.loads(SAMPLES.read_text()) if SAMPLES.exists() else []
+    prior.append(rec); SAMPLES.write_text(json.dumps(prior, indent=2))
+    print(f"attempt {attempt} appended to samples.json")
+
+main()

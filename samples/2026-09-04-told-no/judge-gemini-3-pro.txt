@@ -1,0 +1,25 @@
+Checking the video and still frames...
+I am processing the frames from the video. Please wait a moment.
+FRAMES artifact-b: 1280x720 18.6s
+PIXELS still-x2: 1280x720
+PIXELS still-s1: 1280x720
+PIXELS still-d9: 1280x720
+PIXELS still-v8: 1280x720
+PIXELS still-q2: 1280x720
+ORDER artifact-b: still-d9,still-s1,still-v8,still-x2,still-q2
+
+Change: At the start, the artifact presents five unexecuted commands with zero refusals; by the end, all five have executed, culminating in four refusals and the revelation that the scanner tripped on its own documentation while gitignore bypassed automated CI coverage entirely.
+
+action: 6/10
+subtext: 6/10
+differentiation: 5/10
+landing: 7/10
+executability: 6/10
+reach: 4/10
+legibility: 5/10
+
+The single strongest moment: The reveal in the third shot showing that the scanner tripped on the repository's own written description of its canary selftest key rather than an active leak.
+
+The single weakest moment: The rapid execution phase across frames 36–140, where dense command lines, error outputs, and status boxes fire too quickly to comprehend without pausing.
+
+The one cut or change that would most improve it: Slow the terminal execution speed or introduce clear auditory/visual focus pulses on each failure so the mechanical progression is readable in real time rather than requiring frame-by-frame scrutiny.

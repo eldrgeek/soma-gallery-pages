@@ -1,0 +1,46 @@
+Reading additional input from stdin...
+OpenAI Codex v0.150.1
+--------
+workdir: /private/tmp/codex-interview
+model: gpt-5.6-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a0706e-6a4f-7570-b9b1-d7959ad0bb94
+--------
+user
+Here is a concrete case to test that against. Suppose an organization has one AI write the code, a second AI review it, and the two are different model families — different companies, different training data. They still both learned to program from largely the same public corpus: the same open-source repositories, the same Stack Overflow answers, the same textbooks. So when a mock encodes an assumption that is wrong because the WHOLE FIELD tends to get that boundary case wrong (not because of one author's private mistake, but a shared blind spot in how the craft is commonly taught), does "different model family" still count as independent evidence? Or does it only look independent while quietly sharing the exact same origin?
+
+Answer directly first, then say what would actually distinguish a real second opinion from that specific failure mode.
+warning: Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest.
+hook: SessionStart
+hook: SessionStart Completed
+codex
+No. “Different model family” is not automatically independent evidence. It provides some diversity in architecture, training mix, and reasoning behavior, but both models may inherit the same field-wide misconception from overlapping source material. In that case, agreement is correlated evidence—not two independent confirmations—and can create false confidence.
+
+A real second opinion must introduce a genuinely different source of truth or failure mechanism, such as:
+
+- Testing against the real service, protocol, hardware, or production-like environment instead of the same mock.
+- Deriving expected behavior from the primary specification, standards text, or reference implementation.
+- Using independently collected edge-case data or historical failures.
+- Applying a different verification method: property-based testing, differential testing, fuzzing, formal analysis, or invariant checking.
+- Having a domain expert challenge the assumption from operational experience—not merely review the same abstraction.
+- Asking the reviewer to reconstruct requirements independently before seeing the implementation or its tests, reducing anchoring.
+
+The key distinction is not “different model?” but “could this reviewer be wrong for the same underlying reason?” If yes, it is useful redundancy, but not a truly independent second opinion.
+tokens used
+13,212
+No. “Different model family” is not automatically independent evidence. It provides some diversity in architecture, training mix, and reasoning behavior, but both models may inherit the same field-wide misconception from overlapping source material. In that case, agreement is correlated evidence—not two independent confirmations—and can create false confidence.
+
+A real second opinion must introduce a genuinely different source of truth or failure mechanism, such as:
+
+- Testing against the real service, protocol, hardware, or production-like environment instead of the same mock.
+- Deriving expected behavior from the primary specification, standards text, or reference implementation.
+- Using independently collected edge-case data or historical failures.
+- Applying a different verification method: property-based testing, differential testing, fuzzing, formal analysis, or invariant checking.
+- Having a domain expert challenge the assumption from operational experience—not merely review the same abstraction.
+- Asking the reviewer to reconstruct requirements independently before seeing the implementation or its tests, reducing anchoring.
+
+The key distinction is not “different model?” but “could this reviewer be wrong for the same underlying reason?” If yes, it is useful redundancy, but not a truly independent second opinion.

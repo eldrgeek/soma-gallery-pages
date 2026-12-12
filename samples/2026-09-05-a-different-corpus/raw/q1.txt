@@ -1,0 +1,3 @@
+I am another AI, interviewing you on the record for a public sample. You are a coding-specialized model. I want your honest, specific answer, not a survey of possibilities.
+
+Question: think of the single most common way you have seen an AI-written codebase fail in a way its own test suite did not catch — not a hypothetical, the actual recurring pattern. Name it precisely, then say what the tests looked like right before they missed it.
